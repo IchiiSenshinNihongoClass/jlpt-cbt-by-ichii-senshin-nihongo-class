@@ -127,6 +127,20 @@
     }
     .field input:focus { outline: none; border-color: var(--blue); }
 
+    .level-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .lvl-tab {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all .15s ease;
+    }
+    .lvl-tab:hover { border-color: #93c5fd; color: var(--navy); }
+    .lvl-tab.active { background: var(--blue); border-color: var(--blue); color: #fff; }
     .paket-list { display: grid; gap: 10px; margin-top: 6px; }
     .paket-card {
       border: 1.5px solid var(--border);
@@ -315,6 +329,15 @@
             <input id="emailInput" type="email" placeholder="nama@email.com" />
           </div>
           <div class="field">
+            <label>Filter Level</label>
+            <div id="levelTabs" class="level-tabs">
+              <button type="button" class="lvl-tab active" data-lvl="" onclick="setLevelFilter('')">Semua</button>
+              <button type="button" class="lvl-tab" data-lvl="N5" onclick="setLevelFilter('N5')">N5</button>
+              <button type="button" class="lvl-tab" data-lvl="N4" onclick="setLevelFilter('N4')">N4</button>
+              <button type="button" class="lvl-tab" data-lvl="N3" onclick="setLevelFilter('N3')">N3</button>
+              <button type="button" class="lvl-tab" data-lvl="N2" onclick="setLevelFilter('N2')">N2</button>
+              <button type="button" class="lvl-tab" data-lvl="N1" onclick="setLevelFilter('N1')">N1</button>
+            </div>
             <label>Pilih Paket Ujian Tersedia</label>
             <div id="paketList" class="paket-list">
               <div style="font-size:13px; color:#64748b;">Memuat daftar paket...</div>
@@ -419,8 +442,10 @@
     const API_URL = 'https://script.google.com/macros/s/AKfycbzX1680zyUqDBDaR3wOCkZ_FqAsNFc9miIjlLDFT20mBwYTYdnGU35lTUaVj2F29xLI/exec';
 
     const params = new URLSearchParams(window.location.search);
-    const FILTER_LEVEL = (params.get('level') || '').toUpperCase().trim();
+    let currentLevelFilter = (params.get('level') || '').toUpperCase().trim();
+    if (!['N5','N4','N3','N2','N1'].includes(currentLevelFilter)) currentLevelFilter = '';
 
+    let allPackets = [];
     let selectedKodePaket = '';
     let examData = null;
     let currentIdx = 0;
@@ -435,9 +460,22 @@
     let lastResult = null;
 
     document.addEventListener('DOMContentLoaded', function() {
-      if (FILTER_LEVEL) document.getElementById('levelBadge').textContent = 'Level ' + FILTER_LEVEL;
+      updateLevelUI();
       loadPackets();
     });
+
+    function updateLevelUI() {
+      document.getElementById('levelBadge').textContent = currentLevelFilter ? ('Level ' + currentLevelFilter) : 'Semua Level';
+      document.querySelectorAll('.lvl-tab').forEach(function(btn) {
+        btn.classList.toggle('active', (btn.getAttribute('data-lvl') || '') === currentLevelFilter);
+      });
+    }
+
+    function setLevelFilter(lvl) {
+      currentLevelFilter = lvl;
+      updateLevelUI();
+      renderPacketList();
+    }
 
     document.addEventListener('keydown', function(e) {
       if ((e.ctrlKey || e.metaKey) && ['c','x','u','s','p'].includes(e.key.toLowerCase())) {
@@ -461,7 +499,7 @@
       host.innerHTML = '<div style="font-size:13px; color:#64748b;">Memuat daftar paket...</div>';
 
       try {
-        const res = await fetch(API_URL + '?action=packets&level=' + encodeURIComponent(FILTER_LEVEL));
+        const res = await fetch(API_URL + '?action=packets');
         const json = await res.json();
         if (!json.ok) throw new Error(json.error || 'Gagal memuat data.');
 
@@ -471,31 +509,43 @@
           b.style.display = 'block';
         }
 
-        const list = json.packets || [];
-        host.innerHTML = '';
-        if (list.length === 0) {
-          host.innerHTML = '<div style="font-size:13px; color:#dc2626;">Belum ada paket soal berstatus ACC.</div>';
-          return;
-        }
-        list.forEach(function(item, idx) {
-          const card = document.createElement('div');
-          card.className = 'paket-card' + (idx === 0 ? ' selected' : '');
-          card.innerHTML = '<div><div class="paket-name notranslate">' + escapeHtml(item.displayName || item.kodePaket) + '</div>' +
-            '<div class="paket-meta">Level ' + escapeHtml(item.level) + '</div></div>' +
-            '<span class="paket-badge">' + item.count + ' Soal</span>';
-          card.onclick = function() {
-            document.querySelectorAll('.paket-card').forEach(c => c.classList.remove('selected'));
-            card.classList.add('selected');
-            selectedKodePaket = item.kodePaket;
-          };
-          host.appendChild(card);
-          if (idx === 0) selectedKodePaket = item.kodePaket;
-        });
-        document.getElementById('startBtn').disabled = false;
+        allPackets = json.packets || [];
+        renderPacketList();
       } catch (e) {
         host.innerHTML = '<div style="font-size:13px; color:#dc2626;">Gagal memuat paket.</div>';
         err.textContent = e.message || String(e);
       }
+    }
+
+    function renderPacketList() {
+      const host = document.getElementById('paketList');
+      selectedKodePaket = '';
+      document.getElementById('startBtn').disabled = true;
+      const list = currentLevelFilter
+        ? allPackets.filter(p => String(p.level || '').toUpperCase() === currentLevelFilter)
+        : allPackets;
+
+      host.innerHTML = '';
+      if (list.length === 0) {
+        host.innerHTML = '<div style="font-size:13px; color:#dc2626;">Belum ada paket soal berstatus ACC' +
+          (currentLevelFilter ? ' untuk Level ' + currentLevelFilter : '') + '.</div>';
+        return;
+      }
+      list.forEach(function(item, idx) {
+        const card = document.createElement('div');
+        card.className = 'paket-card' + (idx === 0 ? ' selected' : '');
+        card.innerHTML = '<div><div class="paket-name notranslate">' + escapeHtml(item.displayName || item.kodePaket) + '</div>' +
+          '<div class="paket-meta">Level ' + escapeHtml(item.level) + '</div></div>' +
+          '<span class="paket-badge">' + item.count + ' Soal</span>';
+        card.onclick = function() {
+          document.querySelectorAll('.paket-card').forEach(c => c.classList.remove('selected'));
+          card.classList.add('selected');
+          selectedKodePaket = item.kodePaket;
+        };
+        host.appendChild(card);
+        if (idx === 0) selectedKodePaket = item.kodePaket;
+      });
+      document.getElementById('startBtn').disabled = false;
     }
 
     async function startExam() {
