@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Platform resmi 一意専心日本語クラス (Ichii Senshin Nihongo Class) — Tryout JLPT CBT N5–N1, Flashcard Kanji, dan Materi Bahasa Jepang." />
+  <meta property="og:title" content="一意専心 Nihongo Class — JLPT CBT &amp; Flashcard N5 ~ N1" />
+  <title>一意専心 Nihongo Class — JLPT N5 ~ N1</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif+JP:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #050507;
+      --bg-card: #0c0c12;
+      --bg-card-soft: #13131c;
+      --border-card: rgba(255, 255, 255, 0.12);
+      --text-main: #f8fafc;
+      --text-muted: #a1a1aa;
+      --accent: #ef233c;
+      --accent-hover: #dc2626;
+      --accent-soft: rgba(239, 35, 60, 0.22);
+      --accent-glow: rgba(239, 35, 60, 0.5);
+      --nav-bg: rgba(8, 8, 12, 0.42);
+      --pattern-color: #b91c1c;
+      --hero-bg: radial-gradient(ellipse at 50% 42%, #241226 0%, #120912 45%, #050507 100%);
+      --torii-color: #160407;
+      --torii-stroke: #7f1d1d;
+      --vignette: radial-gradient(ellipse at center 45%, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.58) 65%, rgba(0,0,0,0.92) 100%);
+    }
+
+    html[data-theme="light"] {
+      --bg-page: #f4f9fc;
+      --bg-card: #ffffff;
+      --bg-card-soft: #e8f4fa;
+      --border-card: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: rgba(2, 132, 199, 0.16);
+      --accent-glow: rgba(14, 165, 233, 0.4);
+      --nav-bg: rgba(15, 23, 42, 0.46);
+      --pattern-color: #0e7490;
+      --hero-bg: radial-gradient(ellipse at 50% 42%, #0e7490 0%, #0c4a6e 50%, #06283d 100%);
+      --torii-color: #b91c1c;
+      --torii-stroke: #7f1d1d;
+      --vignette: radial-gradient(ellipse at center 45%, rgba(12,74,110,0.18) 0%, rgba(12,74,110,0.55) 68%, rgba(7,45,72,0.88) 100%);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    /* Hide Google Translate top banner cleanly */
+    .goog-te-banner-frame.skiptranslate,
+    iframe.goog-te-banner-frame,
+    .VIpgJd-ZVi9od-ORHb-OEVmcd,
+    #goog-gt-tt,
+    .goog-te-balloon-frame {
+      display: none !important;
+      visibility: hidden !important;
+      height: 0 !important;
+    }
+    body { top: 0px !important; position: static !important; }
+
+    .font-jp, .jp-paper {
+      font-family: 'Noto Serif JP', 'Yu Mincho', 'Hiragino Mincho ProN', Georgia, serif;
+    }
+
+    /* Flush right-edge vertical tab header */
+    .top-nav-right {
+      position: fixed;
+      top: 12px;
+      right: 0;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+    .nav-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+    .nav-item-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+    .nav-pill {
+      width: 132px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      text-align: right;
+      gap: 6px;
+      padding: 7px 14px 7px 12px;
+      border-radius: 10px 0 0 10px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: rgba(255, 255, 255, 0.92);
+      background: var(--nav-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-right: none;
+      cursor: pointer;
+      transition: width 0.26s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, box-shadow 0.25s ease;
+      white-space: nowrap;
+    }
+    .nav-item-wrap:hover .nav-pill,
+    .nav-item-wrap.open .nav-pill {
+      width: 158px;
+      color: #ffffff;
+      border-color: var(--accent);
+      box-shadow: -4px 0 18px var(--accent-glow);
+    }
+    .nav-pill.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .nav-sub-list {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.32s ease, opacity 0.25s ease, margin-top 0.25s ease;
+    }
+    .nav-item-wrap:hover .nav-sub-list,
+    .nav-item-wrap.open .nav-sub-list {
+      max-height: 220px;
+      opacity: 1;
+      margin-top: 3px;
+    }
+    .nav-sub-btn {
+      width: 106px;
+      text-align: right;
+      padding: 5px 14px 5px 10px;
+      border-radius: 8px 0 0 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.88);
+      background: rgba(10, 10, 16, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-right: none;
+      cursor: pointer;
+      transition: width 0.2s ease, background-color 0.2s ease;
+      white-space: nowrap;
+    }
+    .nav-sub-btn:hover, .nav-sub-btn.active {
+      width: 118px;
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .theme-btn {
+      width: 132px;
+      text-align: right;
+      padding: 6px 14px 6px 12px;
+      border-radius: 10px 0 0 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--nav-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-right: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+    .theme-btn:hover { background: var(--accent); }
+
+    /* Full-frame Hero */
+    .hero-stage {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      background: var(--hero-bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 150px 20px 48px;
+      transition: background 0.4s ease;
+    }
+    .art-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      background: var(--vignette);
+      pointer-events: none;
+      z-index: 2;
+      transition: background 0.4s ease;
+    }
+
+    .iris-dark { display: block; }
+    .iris-light { display: none; }
+    html[data-theme="light"] .iris-dark { display: none; }
+    html[data-theme="light"] .iris-light { display: block; }
+
+    /* Intro & Human Blink Animations */
+    @keyframes glowSweep {
+      0% { transform: translateX(-120%) skewX(-18deg); opacity: 0; }
+      20% { opacity: 0.95; }
+      75% { opacity: 0.82; }
+      100% { transform: translateX(220%) skewX(-18deg); opacity: 0; }
+    }
+    @keyframes eyeRevealFade {
+      0%, 14% { opacity: 0.12; }
+      45%, 100% { opacity: 1; }
+    }
+    @keyframes eyelidIntroOpen {
+      0%, 16% { transform: translateY(0%); }
+      62%, 100% { transform: translateY(-105%); }
+    }
+    @keyframes eyelidHumanBlink {
+      0%, 64%, 72%, 100% { transform: translateY(-105%); }
+      67.5%, 68.5% { transform: translateY(0%); }
+    }
+    @keyframes irisDrift {
+      0%, 100% { transform: translate(0px, 0px); }
+      25% { transform: translate(-4px, 1px); }
+      50% { transform: translate(3px, -1px); }
+      75% { transform: translate(-2px, 0px); }
+    }
+    @keyframes irisGlowSweep {
+      0%, 100% { transform: translateX(-18px); opacity: 0.45; }
+      50% { transform: translateX(18px); opacity: 0.95; }
+    }
+    @keyframes kamonSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes eyeMistIgnite {
+      0%, 15% { opacity: 0; transform: scale(0.75); }
+      60% { opacity: 0.78; transform: scale(1.06); }
+      100% { opacity: 0.62; transform: scale(1); }
+    }
+    @keyframes floatSpark {
+      0% { transform: translateY(0px) translateX(0px); opacity: 0; }
+      20% { opacity: 0.85; }
+      80% { opacity: 0.65; }
+      100% { transform: translateY(-90px) translateX(14px); opacity: 0; }
+    }
+    @keyframes auraIgnite {
+      0%, 15% { opacity: 0; stroke-dashoffset: 1400; }
+      60% { opacity: 1; stroke-dashoffset: 0; }
+      100% { opacity: 0.85; stroke-dashoffset: 0; }
+    }
+    @keyframes textFromEyes {
+      0%, 50% { opacity: 0; filter: brightness(0.08) blur(8px); transform: translateY(-18px) scale(0.93); }
+      75% { opacity: 0.72; filter: brightness(0.55) blur(2px); transform: translateY(0px) scale(0.98); }
+      100% { opacity: 1; filter: brightness(1) blur(0px); transform: translateY(0px) scale(1); }
+    }
+    @keyframes headerReveal {
+      0%, 62% { opacity: 0; transform: translateY(-8px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .glow-beam {
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent 0%, var(--accent-soft) 35%, rgba(255, 255, 255, 0.75) 50%, var(--accent-soft) 65%, transparent 100%);
+      filter: blur(20px);
+      pointer-events: none;
+      z-index: 20;
+      opacity: 0;
+    }
+    .play-intro .glow-beam { animation: glowSweep 1.5s 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .eyelid-shutter { transform: translateY(-105%); }
+    .play-intro .eye-lid-group { animation: eyeRevealFade 1.5s 0.25s ease forwards; }
+    .play-intro .eyelid-shutter {
+      animation: eyelidIntroOpen 1.65s 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards, eyelidHumanBlink 10.5s 3.2s infinite ease-in-out;
+    }
+    .iris-group { animation: irisDrift 9s infinite ease-in-out; }
+    .iris-glow-sweep { animation: irisGlowSweep 4.8s ease-in-out infinite; }
+    .kamon-spin { animation: kamonSpin 36s linear infinite; }
+    .play-intro .eye-mist { transform-origin: center; animation: eyeMistIgnite 2.6s 0.4s ease forwards; }
+    .spark { animation: floatSpark 5.5s ease-in-out infinite; }
+    .aura-stroke { stroke-dasharray: 1400; }
+    .play-intro .aura-stroke { animation: auraIgnite 1.6s 0.32s ease forwards; }
+    .play-intro .hero-text-reveal { animation: textFromEyes 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .play-intro-header { animation: headerReveal 2.5s ease forwards; }
+
+    /* Surfaces */
+    .surface-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      color: var(--text-main);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+    .surface-soft {
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border-card);
+      color: var(--text-main);
+    }
+    .text-muted-theme { color: var(--text-muted); }
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+    .btn-accent:hover { background: var(--accent-hover); }
+
+    /* Views */
+    .view-panel { display: none; opacity: 0; transform: translateY(12px); transition: opacity 0.3s ease, transform 0.3s ease; }
+    .view-panel.active { display: block; opacity: 1; transform: translateY(0); }
+    .level-slide { animation: slideInCard 0.3s ease forwards; }
+    @keyframes slideInCard { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: translateX(0); } }
+
+    /* Official JLPT Booklet Paper Styling for CBT */
+    .jlpt-qno {
+      display: inline-block;
+      border: 1.5px solid currentColor;
+      padding: 1px 9px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border-radius: 3px;
+      margin-right: 8px;
+    }
+    .wacana-box {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1.5px solid #475569;
+      border-radius: 6px;
+      padding: 18px 20px;
+      line-height: 2.0;
+      font-size: 1rem;
+      max-height: 72vh;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+    @media (max-width: 820px) {
+      .wacana-box { max-height: none; }
+    }
+    .exp-box {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border-card);
+      font-size: 0.9rem;
+      line-height: 1.75;
+    }
+    .exp-head { font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+    .exp-sub {
+      padding-left: 12px;
+      border-left: 2px solid var(--accent);
+      margin: 4px 0;
+      color: var(--text-muted);
+    }
+
+    /* Flashcard 3D flip */
+    .flip-perspective { perspective: 1100px; }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      min-height: 300px;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+    .flip-card-inner.flipped { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 20px;
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .flip-back { transform: rotateY(180deg); align-items: flex-start; justify-content: space-between; }
+
+    /* Device simulator */
+    #device-shell { width: 100%; margin: 0 auto; min-height: 100vh; background: var(--bg-page); transition: max-width 0.35s ease; }
+    #device-shell.sim-mobile { max-width: 390px; margin: 20px auto 80px; border: 3px solid #3f3f46; border-radius: 34px; overflow: hidden; }
+    #device-shell.sim-tablet { max-width: 768px; margin: 20px auto 80px; border: 3px solid #3f4656; border-radius: 24px; overflow: hidden; }
+    #device-shell.sim-laptop { max-width: 1200px; margin: 18px auto 80px; border: 2px solid #3f3f46; border-radius: 16px; overflow: hidden; }
+    #device-shell.sim-tv { max-width: 1680px; margin: 14px auto 80px; border: 2px solid #52525b; border-radius: 10px; overflow: hidden; }
+
+    .device-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 14px;
+      z-index: 65;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 8px;
+      border-radius: 9999px;
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .dev-btn { padding: 5px 10px; border-radius: 9999px; font-size: 11px; font-weight: 600; color: #cbd5e1; background: transparent; border: none; cursor: pointer; }
+    .dev-btn.active { background: var(--accent); color: #ffffff; }
+
+    @media print {
+      .top-nav-right, .device-bar, .no-print { display: none !important; }
+      body, #device-shell { background: #ffffff !important; color: #000000 !important; }
+      .surface-card, .surface-soft { background: #ffffff !important; color: #000000 !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Flush Right-Edge Vertical Header -->
+  <header id="main-header" class="top-nav-right play-intro-header no-print" aria-label="Navigasi Utama">
+    <div class="flex flex-col items-end gap-1">
+      <button id="theme-toggle" type="button" class="theme-btn" aria-label="Ganti Tema Dark atau Light">🌙 Dark</button>
+      <button id="mobile-menu-btn" type="button" class="md:hidden theme-btn" aria-label="Buka Menu">☰ Menu</button>
+    </div>
+
+    <nav id="right-nav-list" class="hidden md:flex nav-stack">
+      <div class="nav-item-wrap">
+        <button type="button" class="nav-pill active" data-view="home">Beranda</button>
+      </div>
+      <div class="nav-item-wrap">
+        <button type="button" class="nav-pill" data-view="program" data-lvl-pick="N5">JLPT N5</button>
+        <div class="nav-sub-list">
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N5" data-sec-pick="Kanji">Kanji</button>
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N5" data-sec-pick="Moji Goi">Moji Goi</button>
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N5" data-sec-pick="Bunpou">Bunpou</button>
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N5" data-sec-pick="Dokkai">Dokkai</button>
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N5" data-sec-pick="Choukai">Choukai</button>
+        </div>
+      </div>
+      <div class="nav-item-wrap">
+        <button type="button" class="nav-pill" data-view="program" data-lvl-pick="N4">JLPT N4</button>
+        <div class="nav-sub-list">
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N4" data-sec-pick="Kanji">Kanji</button>
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N4" data-sec-pick="Moji Goi">Moji Goi</button>
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N4" data-sec-pick="Bunpou">Bunpou</button>
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N4" data-sec-pick="Dokkai">Dokkai</button>
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N4" data-sec-pick="Choukai">Choukai</button>
+        </div>
+      </div>
+      <div class="nav-item-wrap">
+        <button type="button" class="nav-pill" data-view="program" data-lvl-pick="N3">JLPT N3</button>
+        <div class="nav-sub-list">
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N3" data-sec-pick="Kanji">Kanji</button>
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N3" data-sec-pick="Moji Goi">Moji Goi</button>
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N3" data-sec-pick="Bunpou">Bunpou</button>
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N3" data-sec-pick="Dokkai">Dokkai</button>
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N3" data-sec-pick="Choukai">Choukai</button>
+        </div>
+      </div>
+      <div class="nav-item-wrap">
+        <button type="button" class="nav-pill" data-view="program" data-lvl-pick="N2">JLPT N2</button>
+        <div class="nav-sub-list">
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N2" data-sec-pick="Kanji">Kanji</button>
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N2" data-sec-pick="Moji Goi">Moji Goi</button>
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N2" data-sec-pick="Bunpou">Bunpou</button>
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N2" data-sec-pick="Dokkai">Dokkai</button>
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N2" data-sec-pick="Choukai">Choukai</button>
+        </div>
+      </div>
+      <div class="nav-item-wrap">
+        <button type="button" class="nav-pill" data-view="program" data-lvl-pick="N1">JLPT N1</button>
+        <div class="nav-sub-list">
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N1" data-sec-pick="Kanji">Kanji</button>
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N1" data-sec-pick="Moji Goi">Moji Goi</button>
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N1" data-sec-pick="Bunpou">Bunpou</button>
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N1" data-sec-pick="Dokkai">Dokkai</button>
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N1" data-sec-pick="Choukai">Choukai</button>
+        </div>
+      </div>
+      <div class="nav-item-wrap">
+        <button type="button" class="nav-pill" data-view="flashcard">Flashcard</button>
+      </div>
+      <div class="nav-item-wrap">
+        <button type="button" class="nav-pill" data-view="cbt">Tryout CBT</button>
+      </div>
+      <div class="nav-item-wrap">
+        <button type="button" class="nav-pill" data-view="artikel">Artikel Drive</button>
+      </div>
+      <div class="nav-item-wrap">
+        <button type="button" class="nav-pill" data-view="stats">Statistik PDF</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="hidden fixed top-20 right-0 z-60 flex-col items-end gap-1 no-print">
+    <div class="nav-item-wrap"><button type="button" class="nav-pill active" data-view="home">Beranda</button></div>
+    <div class="nav-item-wrap"><button type="button" class="nav-pill" data-view="program" data-lvl-pick="N5">JLPT N5–N1</button></div>
+    <div class="nav-item-wrap"><button type="button" class="nav-pill" data-view="flashcard">Flashcard</button></div>
+    <div class="nav-item-wrap"><button type="button" class="nav-pill" data-view="cbt">Tryout CBT</button></div>
+    <div class="nav-item-wrap"><button type="button" class="nav-pill" data-view="artikel">Artikel Drive</button></div>
+    <div class="nav-item-wrap"><button type="button" class="nav-pill" data-view="stats">Statistik PDF</button></div>
+  </div>
+
+  <!-- Device Preview Switcher -->
+  <div class="device-bar no-print" role="group" aria-label="Preview Ukuran Layar">
+    <span class="text-[11px] text-slate-300 pl-2 pr-1 hidden sm:inline">Layar:</span>
+    <button type="button" class="dev-btn active" data-device="full">Penuh</button>
+    <button type="button" class="dev-btn" data-device="mobile">HP</button>
+    <button type="button" class="dev-btn" data-device="tablet">Tab</button>
+    <button type="button" class="dev-btn" data-device="laptop">Laptop</button>
+    <button type="button" class="dev-btn" data-device="tv">TV</button>
+  </div>
+
+  <main id="device-shell">
+
+    <!-- VIEW 1: BERANDA FULL FRAME -->
+    <section id="view-home" class="view-panel active">
+      <div id="hero-stage" class="hero-stage play-intro">
+        <div class="glow-beam" aria-hidden="true"></div>
+
+        <div class="absolute top-5 left-5 z-20 flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded-full border border-white/30 bg-black/35 text-white font-jp text-xs font-bold">一</span>
+          <span class="font-jp text-xs sm:text-sm tracking-wide text-white/90 font-semibold">一意専心 Nihongo Class</span>
+        </div>
+
+        <div class="art-layer" aria-hidden="true">
+          <svg class="w-full h-full" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="seigaiha" width="60" height="30" patternUnits="userSpaceOnUse">
+                <circle cx="30" cy="30" r="28" stroke="var(--pattern-color)" stroke-width="1.4" opacity="0.45" fill="none" />
+                <circle cx="30" cy="30" r="20" stroke="var(--pattern-color)" stroke-width="1.4" opacity="0.45" fill="none" />
+                <circle cx="30" cy="30" r="12" stroke="var(--pattern-color)" stroke-width="1.4" opacity="0.45" fill="none" />
+                <circle cx="0" cy="15" r="28" stroke="var(--pattern-color)" stroke-width="1.4" opacity="0.45" fill="none" />
+                <circle cx="60" cy="15" r="28" stroke="var(--pattern-color)" stroke-width="1.4" opacity="0.45" fill="none" />
+              </pattern>
+              <radialGradient id="crimsonIris" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ff9b85" />
+                <stop offset="35%" stop-color="#ff2a3c" />
+                <stop offset="78%" stop-color="#9b0014" />
+                <stop offset="100%" stop-color="#1a0004" />
+              </radialGradient>
+              <radialGradient id="blueIris" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#e0f2fe" />
+                <stop offset="35%" stop-color="#0ea5e9" />
+                <stop offset="78%" stop-color="#0369a1" />
+                <stop offset="100%" stop-color="#082f49" />
+              </radialGradient>
+              <radialGradient id="kamonGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fef08a" stop-opacity="0.95" />
+                <stop offset="65%" stop-color="#eab308" stop-opacity="0.45" />
+                <stop offset="100%" stop-color="#eab308" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="eyeAuraMist" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.72" />
+                <stop offset="55%" stop-color="var(--accent)" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="var(--accent)" stop-opacity="0" />
+              </radialGradient>
+              <filter id="softGlowBlur" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="8" result="blur" />
+                <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+              </filter>
+              <linearGradient id="seigaihaFade" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#000000" stop-opacity="0.1" />
+                <stop offset="55%" stop-color="#ffffff" stop-opacity="0.55" />
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0.95" />
+              </linearGradient>
+              <mask id="seigaihaMask"><rect width="1200" height="720" fill="url(#seigaihaFade)" /></mask>
+              <clipPath id="leftEyeClip"><path d="M300,248 C355,202 450,202 505,248 C452,290 355,290 300,248 Z" /></clipPath>
+              <clipPath id="rightEyeClip"><path d="M695,248 C750,202 845,202 900,248 C845,290 748,290 695,248 Z" /></clipPath>
+              <clipPath id="tornWindow">
+                <path d="M-20,152 L150,122 L295,166 L455,112 L605,158 L770,116 L920,154 L1080,118 L1220,152 L1220,358 L1075,334 L920,364 L760,330 L600,366 L430,332 L270,362 L120,334 L-20,358 Z" />
+              </clipPath>
+            </defs>
+
+            <rect width="1200" height="720" fill="url(#seigaiha)" mask="url(#seigaihaMask)" opacity="0.88" />
+            <path d="M-20,-20 L1220,-20 L1220,152 L1080,118 L920,154 L770,116 L605,158 L455,112 L295,166 L150,122 L-20,152 Z" fill="var(--hero-bg)" opacity="0.86" />
+
+            <g opacity="0.9">
+              <path d="M75,418 Q185,436 295,418 L286,438 Q185,452 84,438 Z" fill="var(--torii-color)" stroke="var(--torii-stroke)" stroke-width="2" />
+              <rect x="96" y="458" width="178" height="14" rx="2" fill="var(--torii-color)" stroke="var(--torii-stroke)" stroke-width="1.5" />
+              <rect x="122" y="436" width="16" height="230" fill="var(--torii-color)" stroke="var(--torii-stroke)" stroke-width="1.5" />
+              <rect x="232" y="436" width="16" height="230" fill="var(--torii-color)" stroke="var(--torii-stroke)" stroke-width="1.5" />
+            </g>
+
+            <g opacity="0.92">
+              <g transform="translate(865, 138)">
+                <circle cx="0" cy="0" r="68" fill="url(#kamonGlow)" />
+                <g class="kamon-spin">
+                  <circle cx="0" cy="0" r="38" stroke="#fde68a" stroke-width="4.5" fill="rgba(20,10,5,0.45)" />
+                  <path d="M0,-6 C-18,-10 -22,-28 0,-32 C22,-28 18,-10 0,-6 Z" fill="#fde68a" opacity="0.9" />
+                  <path d="M-5,3 C-16,18 -30,12 -26,-8 C-16,-16 -5,-6 -5,3 Z" fill="#fde68a" opacity="0.9" />
+                  <path d="M5,3 C16,18 30,12 26,-8 C16,-16 5,-6 5,3 Z" fill="#fde68a" opacity="0.9" />
+                </g>
+              </g>
+              <g transform="translate(995, 322)">
+                <circle cx="0" cy="0" r="54" fill="url(#kamonGlow)" />
+                <g class="kamon-spin" style="animation-direction: reverse; animation-duration: 44s;">
+                  <circle cx="0" cy="0" r="30" stroke="#fde68a" stroke-width="3.5" fill="rgba(20,10,5,0.45)" />
+                  <circle cx="0" cy="-12" r="9" fill="#fde68a" opacity="0.88" />
+                  <circle cx="0" cy="12" r="9" fill="#fde68a" opacity="0.88" />
+                  <circle cx="-12" cy="0" r="9" fill="#fde68a" opacity="0.88" />
+                  <circle cx="12" cy="0" r="9" fill="#fde68a" opacity="0.88" />
+                </g>
+              </g>
+            </g>
+
+            <g clip-path="url(#tornWindow)">
+              <ellipse class="eye-mist" cx="405" cy="248" rx="145" ry="66" fill="url(#eyeAuraMist)" />
+              <ellipse class="eye-mist" cx="795" cy="248" rx="145" ry="66" fill="url(#eyeAuraMist)" />
+              <path class="eye-mist" d="M350,248 Q265,240 165,212 Q255,254 345,260 Z" fill="var(--accent)" filter="url(#softGlowBlur)" opacity="0.55" />
+              <path class="eye-mist" d="M850,248 Q935,240 1035,212 Q945,254 855,260 Z" fill="var(--accent)" filter="url(#softGlowBlur)" opacity="0.55" />
+
+              <g class="eye-lid-group">
+                <path d="M300,248 C355,202 450,202 505,248 C452,290 355,290 300,248 Z" fill="#09040a" stroke="#020204" stroke-width="7" />
+                <g clip-path="url(#leftEyeClip)">
+                  <g class="iris-group">
+                    <circle class="iris-dark" cx="405" cy="248" r="40" fill="url(#crimsonIris)" />
+                    <circle class="iris-light" cx="405" cy="248" r="40" fill="url(#blueIris)" />
+                    <ellipse class="iris-glow-sweep" cx="405" cy="244" rx="13" ry="28" fill="#ffffff" opacity="0.28" />
+                    <circle cx="405" cy="248" r="15" fill="#070204" />
+                    <circle cx="389" cy="233" r="7.5" fill="#ffffff" opacity="0.92" />
+                    <circle cx="422" cy="261" r="4" fill="#e0f2fe" opacity="0.82" />
+                  </g>
+                  <rect class="eyelid-shutter" x="295" y="196" width="215" height="102" fill="#07040a" />
+                </g>
+                <path d="M288,241 C350,190 455,192 515,241" stroke="#030305" stroke-width="11" stroke-linecap="round" />
+
+                <path d="M695,248 C750,202 845,202 900,248 C845,290 748,290 695,248 Z" fill="#09040a" stroke="#020204" stroke-width="7" />
+                <g clip-path="url(#rightEyeClip)">
+                  <g class="iris-group">
+                    <circle class="iris-dark" cx="795" cy="248" r="40" fill="url(#crimsonIris)" />
+                    <circle class="iris-light" cx="795" cy="248" r="40" fill="url(#blueIris)" />
+                    <ellipse class="iris-glow-sweep" cx="795" cy="244" rx="13" ry="28" fill="#ffffff" opacity="0.28" />
+                    <circle cx="795" cy="248" r="15" fill="#070204" />
+                    <circle cx="779" cy="233" r="7.5" fill="#ffffff" opacity="0.92" />
+                    <circle cx="812" cy="261" r="4" fill="#e0f2fe" opacity="0.82" />
+                  </g>
+                  <rect class="eyelid-shutter" x="690" y="196" width="215" height="102" fill="#07040a" />
+                </g>
+                <path d="M685,241 C745,192 850,190 912,241" stroke="#030305" stroke-width="11" stroke-linecap="round" />
+              </g>
+            </g>
+
+            <path class="aura-stroke" d="M-20,152 L150,122 L295,166 L455,112 L605,158 L770,116 L920,154 L1080,118 L1220,152" stroke="var(--accent)" stroke-width="2.6" stroke-linejoin="round" fill="none" opacity="0.9" />
+            <path class="aura-stroke" d="M-20,358 L120,334 L270,362 L430,332 L600,366 L760,330 L920,364 L1075,334 L1220,358" stroke="var(--accent)" stroke-width="2.6" stroke-linejoin="round" fill="none" opacity="0.9" />
+
+            <g fill="#fef08a">
+              <circle class="spark" cx="260" cy="480" r="2.2" style="animation-delay:0s;" />
+              <circle class="spark" cx="420" cy="540" r="1.8" style="animation-delay:1.1s;" />
+              <circle class="spark" cx="610" cy="510" r="2.4" style="animation-delay:2.2s;" />
+              <circle class="spark" cx="780" cy="495" r="2.0" style="animation-delay:0.7s;" />
+              <circle class="spark" cx="930" cy="530" r="2.5" style="animation-delay:1.8s;" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="hero-vignette" aria-hidden="true"></div>
+
+        <div class="hero-text-reveal text-center max-w-3xl mx-auto z-10 mt-28 sm:mt-36">
+          <p class="text-[11px] sm:text-xs uppercase tracking-[0.26em] text-sky-300 font-semibold mb-2">
+            JLPT TUTORIAL &amp; CBT PLATFORM • N5 ~ N1
+          </p>
+          <h1 class="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-tight drop-shadow-lg">
+            ICHII SENSHIN NIHONGO CLASS
+          </h1>
+          <div class="font-jp text-lg sm:text-2xl text-white/95 font-bold mt-1">一意専心</div>
+
+          <h2 class="mt-4 text-lg sm:text-2xl font-bold text-white leading-snug">
+            Selamat Datang di Website Ichii Senshin Nihongo Class
+          </h2>
+          <p class="mt-2 text-xs sm:text-sm text-slate-200/90 max-w-xl mx-auto leading-relaxed">
+            Fokus tunggal &amp; dedikasi penuh untuk menaklukkan JLPT N5 hingga N1 lewat Tryout CBT, Flashcard, dan Statistik Belajar.
+          </p>
+
+          <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+            <button type="button" data-jump="cbt" class="btn-accent px-6 py-2.5 rounded-full font-semibold text-xs sm:text-sm transition">
+              Mulai Tryout CBT
+            </button>
+            <button type="button" data-jump="flashcard" class="px-5 py-2.5 rounded-full bg-black/55 hover:bg-black/75 text-white font-semibold text-xs sm:text-sm border border-white/25 transition">
+              Buka Flashcard N5–N1
+            </button>
+            <button type="button" data-jump="program" class="px-5 py-2.5 rounded-full bg-black/45 hover:bg-black/65 text-slate-100 font-semibold text-xs sm:text-sm border border-white/20 transition">
+              Jelajahi Materi →
+            </button>
+            <button id="btn-replay-intro" type="button" class="px-4 py-2.5 rounded-full bg-black/50 hover:bg-black/75 text-slate-300 hover:text-white font-medium text-xs border border-white/15 transition">
+              ↻ Putar Ulang Intro
+            </button>
+          </div>
+
+          <p class="mt-8 text-[10px] sm:text-xs tracking-widest text-slate-300/80 uppercase">
+            Created by Surya Haryanto | <span class="font-jp">スルヤハルヤント</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: PROGRAM N5-N1 -->
+    <section id="view-program" class="view-panel min-h-screen px-5 pt-20 pb-24 max-w-5xl mx-auto pr-16 md:pr-44">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="text-xs uppercase tracking-[0.2em] font-semibold" style="color: var(--accent);">Kurikulum Lengkap</p>
+          <h2 class="text-2xl sm:text-3xl font-bold mt-1">Materi JLPT N5 ~ N1</h2>
+          <p class="text-sm text-muted-theme mt-1">Pilih level atau sub-bagian untuk melihat materi &amp; latihan.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" class="lvl-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold btn-accent transition" data-lvl="N5">N5</button>
+          <button type="button" class="lvl-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold surface-card transition" data-lvl="N4">N4</button>
+          <button type="button" class="lvl-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold surface-card transition" data-lvl="N3">N3</button>
+          <button type="button" class="lvl-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold surface-card transition" data-lvl="N2">N2</button>
+          <button type="button" class="lvl-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold surface-card transition" data-lvl="N1">N1</button>
+        </div>
+      </div>
+      <div id="program-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- VIEW 3: FLASHCARD N5-N1 + KANJI DETAIL -->
+    <section id="view-flashcard" class="view-panel min-h-screen px-5 pt-20 pb-24 max-w-3xl mx-auto pr-16 md:pr-44">
+      <div class="text-center mb-5">
+        <p class="text-xs uppercase tracking-[0.2em] font-semibold" style="color: var(--accent);">Database Kanji N5–N1</p>
+        <h2 class="text-2xl sm:text-3xl font-bold mt-1">Flashcard Depan &amp; Belakang</h2>
+        <p class="text-sm text-muted-theme mt-1">Terhubung ke Google Sheets Kanji Anda. Ketuk kartu untuk membalik.</p>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-2 mb-4">
+        <button type="button" class="fc-lvl px-3.5 py-1.5 rounded-full text-xs font-bold btn-accent" data-fc="N5">N5</button>
+        <button type="button" class="fc-lvl px-3.5 py-1.5 rounded-full text-xs font-bold surface-card" data-fc="N4">N4</button>
+        <button type="button" class="fc-lvl px-3.5 py-1.5 rounded-full text-xs font-bold surface-card" data-fc="N3">N3</button>
+        <button type="button" class="fc-lvl px-3.5 py-1.5 rounded-full text-xs font-bold surface-card" data-fc="N2">N2</button>
+        <button type="button" class="fc-lvl px-3.5 py-1.5 rounded-full text-xs font-bold surface-card" data-fc="N1">N1</button>
+      </div>
+
+      <div class="mb-4">
+        <input id="fc-search" type="text" placeholder="Cari kanji / arti / romaji..." class="w-full px-4 py-2.5 rounded-xl surface-soft text-sm focus:outline-none" />
+      </div>
+
+      <div class="flip-perspective">
+        <div id="fc-card" class="flip-card-inner" tabindex="0" role="button" aria-label="Balik kartu flashcard">
+          <div class="flip-face surface-card shadow-2xl">
+            <span id="fc-badge-front" class="px-3 py-1 rounded-full text-xs font-bold mb-4" style="background: var(--accent-soft); color: var(--accent);">JLPT N5</span>
+            <div id="fc-kanji" class="font-jp text-5xl sm:text-6xl font-bold tracking-wider">時間</div>
+            <p class="text-xs text-muted-theme mt-6">Ketuk kartu untuk melihat cara baca &amp; arti ↻</p>
+          </div>
+          <div class="flip-face flip-back surface-card shadow-2xl text-left">
+            <div class="w-full flex items-center justify-between pb-3 border-b" style="border-color: var(--border-card);">
+              <div>
+                <span id="fc-yomi" class="text-lg font-bold" style="color: var(--accent);">じかん</span>
+                <span id="fc-arti" class="ml-2 text-sm font-semibold">— Waktu, jam</span>
+              </div>
+              <span id="fc-badge-back" class="text-xs text-muted-theme">N5</span>
+            </div>
+            <p id="fc-nuansa" class="text-sm text-muted-theme leading-relaxed my-2">Kategori: KB • Romaji: JIKAN</p>
+            <div class="w-full flex flex-wrap gap-2 mt-2">
+              <button id="btn-kanji-detail" type="button" class="px-3 py-1.5 rounded-lg btn-accent text-xs font-semibold">
+                Cek On'yomi &amp; Kun'yomi
+              </button>
+              <a id="lnk-jisho" target="_blank" rel="noopener" href="https://jisho.org/" class="px-3 py-1.5 rounded-lg surface-soft text-xs font-semibold">Jisho ↗</a>
+              <a id="lnk-mojidic" target="_blank" rel="noopener" href="https://mojidic.com/" class="px-3 py-1.5 rounded-lg surface-soft text-xs font-semibold">Mojidic ↗</a>
+              <a id="lnk-deepl" target="_blank" rel="noopener" href="https://www.deepl.com/ja/translator" class="px-3 py-1.5 rounded-lg surface-soft text-xs font-semibold">DeepL ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="kanji-detail-box" class="hidden mt-4 p-4 rounded-2xl surface-card text-sm"></div>
+
+      <div class="mt-5 flex items-center justify-between gap-3">
+        <button id="fc-repeat" type="button" class="flex-1 py-3 rounded-xl surface-card text-sm font-semibold">← Sebelumnya</button>
+        <span id="fc-counter" class="text-xs text-muted-theme px-2">1 / 1</span>
+        <button id="fc-known" type="button" class="flex-1 py-3 rounded-xl btn-accent text-sm font-semibold">Berikutnya →</button>
+      </div>
+    </section>
+
+    <!-- VIEW 4: TRYOUT CBT (TERHUBUNG KE APPS SCRIPT + BUKU JLPT) -->
+    <section id="view-cbt" class="view-panel min-h-screen px-5 pt-20 pb-24 max-w-4xl mx-auto pr-16 md:pr-44">
+      <div id="cbt-lobby" class="p-6 sm:p-8 rounded-2xl surface-card">
+        <p class="text-xs uppercase tracking-[0.2em] font-semibold" style="color: var(--accent);">Simulasi Ujian Resmi</p>
+        <h2 class="text-2xl font-bold mt-1">Tryout JLPT CBT (N5–N1)</h2>
+
+        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-muted-theme mb-1">Nama Lengkap</label>
+            <input id="cbt-nama" type="text" placeholder="Masukkan nama lengkap Anda" class="w-full px-3.5 py-2.5 rounded-xl surface-soft text-sm focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-muted-theme mb-1">Email</label>
+            <input id="cbt-email" list="saved-emails" type="email" placeholder="nama@email.com" class="w-full px-3.5 py-2.5 rounded-xl surface-soft text-sm focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="mt-4 flex flex-wrap gap-2">
+          <button type="button" class="cbt-filter px-3.5 py-1.5 rounded-full text-xs font-bold btn-accent" data-filter="ALL">Semua</button>
+          <button type="button" class="cbt-filter px-3.5 py-1.5 rounded-full text-xs font-bold surface-soft" data-filter="N5">N5</button>
+          <button type="button" class="cbt-filter px-3.5 py-1.5 rounded-full text-xs font-bold surface-soft" data-filter="N4">N4</button>
+          <button type="button" class="cbt-filter px-3.5 py-1.5 rounded-full text-xs font-bold surface-soft" data-filter="N3">N3</button>
+          <button type="button" class="cbt-filter px-3.5 py-1.5 rounded-full text-xs font-bold surface-soft" data-filter="N2">N2</button>
+          <button type="button" class="cbt-filter px-3.5 py-1.5 rounded-full text-xs font-bold surface-soft" data-filter="N1">N1</button>
+        </div>
+
+        <div id="cbt-packet-list" class="mt-4 space-y-2.5">
+          <div class="p-4 rounded-xl surface-soft text-sm text-muted-theme">Memuat daftar paket ujian dari server...</div>
+        </div>
+
+        <button id="btn-start-cbt" type="button" class="mt-5 w-full py-3 rounded-xl btn-accent font-bold text-sm">
+          Mulai Ujian Sekarang
+        </button>
+      </div>
+
+      <!-- Exam Runner -->
+      <div id="cbt-runner" class="hidden space-y-4">
+        <div class="p-4 rounded-2xl surface-card flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div id="run-title" class="font-bold text-sm sm:text-base notranslate">JLPT Tryout</div>
+            <div id="run-progress" class="text-xs text-muted-theme">Soal 1 / 1</div>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="run-timer" class="px-3 py-1 rounded-lg surface-soft font-mono font-bold text-sm">00:00</span>
+            <button id="btn-submit-cbt" type="button" class="px-4 py-2 rounded-xl btn-accent text-xs font-bold">Kumpulkan</button>
+          </div>
+        </div>
+
+        <div id="run-question-area" class="p-5 sm:p-6 rounded-2xl surface-card"></div>
+
+        <div class="flex items-center justify-between gap-3">
+          <button id="btn-q-prev" type="button" class="px-5 py-2.5 rounded-xl surface-card text-sm font-semibold">← Sebelumnya</button>
+          <button id="btn-q-next" type="button" class="px-5 py-2.5 rounded-xl btn-accent text-sm font-semibold">Berikutnya →</button>
+        </div>
+      </div>
+
+      <!-- Exam Result -->
+      <div id="cbt-result" class="hidden space-y-4"></div>
+    </section>
+
+    <!-- VIEW 5: ARTIKEL & REFERENSI GOOGLE DRIVE -->
+    <section id="view-artikel" class="view-panel min-h-screen px-5 pt-20 pb-24 max-w-4xl mx-auto pr-16 md:pr-44">
+      <div class="p-6 sm:p-8 rounded-2xl surface-card">
+        <p class="text-xs uppercase tracking-[0.2em] font-semibold" style="color: var(--accent);">Google Drive &amp; Docs</p>
+        <h2 class="text-2xl font-bold mt-1">Artikel &amp; Referensi (MY DAILY / VISA)</h2>
+        <p class="text-sm text-muted-theme mt-1">Membaca otomatis isi folder <strong>02. Artikel dan Materi</strong> dan file Google Docs di dalamnya.</p>
+        <div id="drive-tree-box" class="mt-5 space-y-2 text-sm">Memuat daftar folder &amp; dokumen...</div>
+        <div id="doc-viewer-box" class="hidden mt-6 p-5 rounded-xl surface-soft space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 6: STATISTIK & PDF PER-PERANGKAT -->
+    <section id="view-stats" class="view-panel min-h-screen px-5 pt-20 pb-24 max-w-3xl mx-auto pr-16 md:pr-44">
+      <div class="p-6 sm:p-8 rounded-2xl surface-card">
+        <p class="text-xs uppercase tracking-[0.2em] font-semibold" style="color: var(--accent);">Penyimpanan Lokal Perangkat</p>
+        <h2 class="text-2xl font-bold mt-1">Statistik Nilai &amp; Download PDF</h2>
+        <p class="text-sm text-muted-theme mt-2">
+          Riwayat nilai dan email tersimpan lokal di HP/laptop masing-masing murid. Di perangkat yang sama, email otomatis disarankan.
+        </p>
+
+        <form id="email-form" class="mt-5 flex flex-col sm:flex-row gap-2.5 no-print">
+          <input id="email-input" list="saved-emails" type="email" required placeholder="Masukkan email Anda..." class="flex-1 px-4 py-3 rounded-xl surface-soft text-sm focus:outline-none" />
+          <datalist id="saved-emails"></datalist>
+          <button type="submit" class="px-5 py-3 rounded-xl btn-accent font-semibold text-sm">Cek Statistik</button>
+        </form>
+
+        <div id="stats-history" class="mt-5 space-y-2"></div>
+
+        <div class="mt-5 p-4 rounded-xl surface-soft flex items-center justify-between gap-3 no-print">
+          <div>
+            <div class="text-sm font-semibold">Laporan Statistik Tryout</div>
+            <div class="text-xs text-muted-theme">Cetak / simpan PDF langsung di perangkat Anda</div>
+          </div>
+          <button id="btn-print-pdf" type="button" class="px-4 py-2 rounded-lg btn-accent font-bold text-xs">Download PDF</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const API_URL = 'https://script.google.com/macros/s/AKfycbykduAlJY7GQK3MQHtQVlqNddZLe4serO82ma7hRUtf12Y02JgdOHB0hBFJQBhiYAvk/exec';
+
+      const programData = {
+        N5: [
+          { title: 'KANJI N5', desc: '±100 Kanji dasar kehidupan sehari-hari & cara baca on/kun.' },
+          { title: 'MOJI GOI N5', desc: 'Kosakata inti pemula (waktu, keluarga, aktivitas harian).' },
+          { title: 'BUNPOU N5', desc: 'Pola kalimat dasar partikel は・が・を・に・で dan bentuk て/ない.' },
+          { title: 'DOKKAI N5', desc: 'Pemahaman teks pendek dan pengumuman sederhana.' },
+          { title: 'CHOUKAI N5', desc: 'Latihan menyimak percakapan lambat & jelas.' }
+        ],
+        N4: [
+          { title: 'KANJI N4', desc: '±300 Kanji dasar lanjutan untuk kalimat sehari-hari.' },
+          { title: 'MOJI GOI N4', desc: 'Kosakata kerja, sifat, dan ungkapan umum.' },
+          { title: 'BUNPOU N4', desc: 'Bentuk pasif, kausatif, pengandaian たら・ば・なら.' },
+          { title: 'DOKKAI N4', desc: 'Bacaan pendek hingga menengah sekitar topik keseharian.' },
+          { title: 'CHOUKAI N4', desc: 'Menyimak percakapan situasi sekolah, toko, dan kerja.' }
+        ],
+        N3: [
+          { title: 'KANJI N3', desc: '±650 Kanji jembatan menuju tingkat menengah-atas.' },
+          { title: 'MOJI GOI N3', desc: 'Sinonim, kolokasi umum, dan kosakata abstrak ringan.' },
+          { title: 'BUNPOU N3', desc: 'Ekspresi nuansa pembicara (はず・わけ・ことにする).' },
+          { title: 'DOKKAI N3', desc: 'Esai pendek, artikel ringan, dan pencarian informasi.' },
+          { title: 'CHOUKAI N3', desc: 'Menyimak percakapan kecepatan natural.' }
+        ],
+        N2: [
+          { title: 'KANJI N2', desc: '±1.000 Kanji berita, bisnis, dan artikel umum.' },
+          { title: 'MOJI GOI N2', desc: 'Kata majemuk, onomatope, dan penggunaan kata tepat.' },
+          { title: 'BUNPOU N2', desc: 'Tata bahasa formal tulisan dan percakapan bisnis.' },
+          { title: 'DOKKAI N2', desc: 'Analisis opini, esai menengah-panjang, dan perbandingan.' },
+          { title: 'CHOUKAI N2', desc: 'Menyimak rapat, berita singkat, dan argumen tersirat.' }
+        ],
+        N1: [
+          { title: 'KANJI N1', desc: '±2.000+ Kanji sastra, esai kritis, dan istilah akademis.' },
+          { title: 'MOJI GOI N1', desc: 'Nuansa halus, idiom Yojijukugo, dan kosakata tingkat lanjut.' },
+          { title: 'BUNPOU N1', desc: 'Struktur klasik modern & penanda logika kompleks.' },
+          { title: 'DOKKAI N1', desc: 'Esai filosofis, kritik sosial/sains, dan maksud penulis.' },
+          { title: 'CHOUKAI N1', desc: 'Menyimak diskusi cepat, kuliah, dan maksud tersembunyi.' }
+        ]
+      };
+
+      const fallbackFlashcards = {
+        N5: [{ kanji: '時間', yomikata: 'じかん', arti: 'Waktu, jam', romaji: 'JIKAN', kategori: 'KB' }],
+        N4: [{ kanji: '別に', yomikata: 'べつに', arti: 'Khususnya / Tidak istimewa', romaji: 'BETSU NI', kategori: 'F' }],
+        N3: [{ kanji: '毎晩', yomikata: 'まいばん', arti: 'Setiap malam', romaji: 'MAIBAN', kategori: 'F' }],
+        N2: [{ kanji: '一応', yomikata: 'いちおう', arti: 'Sementara / Secara garis besar', romaji: 'ICHIOU', kategori: 'F' }],
+        N1: [{ kanji: '把握', yomikata: 'はあく', arti: 'Memahami menyeluruh', romaji: 'HAAKU', kategori: 'KB' }]
+      };
+
+      let flashcardBank = fallbackFlashcards;
+      let currentFcLvl = 'N5';
+      let currentFcIdx = 0;
+      let activeProgLvl = 'N5';
+      let activeProgSec = 'ALL';
+
+      let examData = null;
+      let selectedPacket = null;
+      let currentFilter = 'ALL';
+      let currentQuestions = [];
+      let currentQIdx = 0;
+      let userAnswers = {};
+      let timerId = null;
+
+      function escHtml(str) {
+        return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function formatJpText(str) {
+        return escHtml(str).replace(/([^\s《》]+)《([^》]+)》/g, '<ruby>$1<rt>$2</rt></ruby>');
+      }
+
+      function formatPenjelasanHtml(raw) {
+        if (!raw) return '';
+        const cleaned = String(raw).replace(/\*\*/g, '').replace(/^\s*\*\s*/gm, '');
+        const lines = cleaned.split(/\r?\n/);
+        return lines.map(line => {
+          const t = line.trim();
+          if (!t) return '<div style="height:6px;"></div>';
+          if (/^(?:\d+\s*答え|🗺️|🔗)/.test(t)) return '<div class="exp-head">' + formatJpText(t) + '</div>';
+          if (/^(?:[1-4]：|•|Langkah\s)/i.test(t)) return '<div class="exp-sub">' + formatJpText(t) + '</div>';
+          const formatted = formatJpText(t).replace(/^((?:🔍|💡|🔗|❌|📍|🧠|✅)\s*[^:：]+[:：]|(?:Yomikata|Berasal dari Kanji|Derived from Kanji|Pemahaman Absurd[^:]*|コロケーション|慣用句|Trik Pra-Baca[^:]*|Peta Paragraf[^:]*)[:：])/i, '<strong>$1</strong>');
+          return '<div>' + formatted + '</div>';
+        }).join('');
+      }
+
+      // Theme Toggle
+      const themeBtn = document.getElementById('theme-toggle');
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        themeBtn.textContent = theme === 'light' ? '☀️ Light' : '🌙 Dark';
+        try { localStorage.setItem('isnc_theme', theme); } catch (e) {}
+      }
+      themeBtn.addEventListener('click', () => {
+        applyTheme((document.documentElement.getAttribute('data-theme') || 'dark') === 'dark' ? 'light' : 'dark');
+      });
+      try {
+        const st = localStorage.getItem('isnc_theme');
+        if (st === 'light' || st === 'dark') applyTheme(st);
+      } catch (e) {}
+
+      // Navigation
+      function switchView(viewName, pickedLvl, pickedSec) {
+        document.querySelectorAll('.view-panel').forEach(el => el.classList.remove('active'));
+        const target = document.getElementById('view-' + viewName);
+        if (target) target.classList.add('active');
+
+        if (viewName === 'program') {
+          if (pickedLvl) activeProgLvl = pickedLvl;
+          activeProgSec = pickedSec || 'ALL';
+          renderProgram(activeProgLvl, activeProgSec);
+          document.querySelectorAll('.lvl-tab').forEach(t => {
+            t.className = t.dataset.lvl === activeProgLvl
+              ? 'lvl-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold btn-accent transition'
+              : 'lvl-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold surface-card transition';
+          });
+        }
+
+        document.querySelectorAll('[data-view]').forEach(btn => {
+          if (btn.classList.contains('nav-sub-btn')) {
+            btn.classList.toggle('active', viewName === 'program' && btn.dataset.lvlPick === activeProgLvl && btn.dataset.secPick === activeProgSec);
+          } else if (viewName === 'program' && btn.dataset.lvlPick) {
+            btn.classList.toggle('active', btn.dataset.lvlPick === activeProgLvl);
+          } else {
+            btn.classList.toggle('active', btn.dataset.view === viewName && !btn.dataset.lvlPick);
+          }
+        });
+
+        const mm = document.getElementById('mobile-menu');
+        if (mm) { mm.classList.add('hidden'); mm.classList.remove('flex'); }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('[data-view]').forEach(btn => btn.addEventListener('click', () => {
+        switchView(btn.dataset.view, btn.dataset.lvlPick || null, btn.dataset.secPick || null);
+      }));
+      document.querySelectorAll('[data-jump]').forEach(btn => btn.addEventListener('click', () => switchView(btn.dataset.jump)));
+
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        const mm = document.getElementById('mobile-menu');
+        const h = mm.classList.contains('hidden');
+        mm.classList.toggle('hidden', !h);
+        mm.classList.toggle('flex', h);
+      });
+
+      // Program View
+      function renderProgram(lvl, sec) {
+        const grid = document.getElementById('program-cards');
+        const allItems = programData[lvl] || [];
+        const filterKey = (sec && sec !== 'ALL') ? sec.toUpperCase() : null;
+        const items = filterKey ? allItems.filter(it => it.title.toUpperCase().includes(filterKey)) : allItems;
+
+        if (filterKey && items.length === 1) {
+          const item = items[0];
+          grid.className = 'grid grid-cols-1 gap-4';
+          grid.innerHTML = `
+            <div class="level-slide p-6 sm:p-8 rounded-2xl surface-card">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                <span class="px-3 py-1 rounded-full text-xs font-bold" style="background: var(--accent-soft); color: var(--accent);">Fokus Materi ${lvl}</span>
+                <button type="button" id="btn-show-all-sec" class="text-xs font-semibold underline text-muted-theme">Lihat Semua Bagian ${lvl} →</button>
+              </div>
+              <h3 class="text-2xl font-bold">${item.title}</h3>
+              <p class="text-sm sm:text-base text-muted-theme mt-3">${item.desc}</p>
+              <div class="mt-6 flex flex-wrap gap-3">
+                <button type="button" data-open-cbt="${lvl}" class="btn-accent px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold">Mulai Tryout ${item.title}</button>
+                <button type="button" data-open-fc="${lvl}" class="surface-soft px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold">Buka Flashcard ${lvl}</button>
+              </div>
+            </div>`;
+          const b = document.getElementById('btn-show-all-sec');
+          if (b) b.addEventListener('click', () => switchView('program', lvl, 'ALL'));
+        } else {
+          grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4';
+          grid.innerHTML = items.map(item => `
+            <div class="level-slide p-5 rounded-2xl surface-card">
+              <div class="text-xs font-bold tracking-wider mb-1" style="color: var(--accent);">${lvl}</div>
+              <h3 class="text-lg font-bold">${item.title}</h3>
+              <p class="text-sm text-muted-theme mt-2">${item.desc}</p>
+              <button type="button" data-open-cbt="${lvl}" class="mt-4 text-xs font-semibold" style="color: var(--accent);">Latihan ${item.title} →</button>
+            </div>`).join('');
+        }
+        grid.querySelectorAll('[data-open-cbt]').forEach(b => b.addEventListener('click', () => switchView('cbt')));
+        grid.querySelectorAll('[data-open-fc]').forEach(b => b.addEventListener('click', () => { currentFcLvl = b.dataset.openFc; currentFcIdx = 0; renderFlashcard(); switchView('flashcard'); }));
+      }
+
+      document.querySelectorAll('.lvl-tab').forEach(tab => tab.addEventListener('click', () => switchView('program', tab.dataset.lvl, 'ALL')));
+      renderProgram('N5', 'ALL');
+
+      // Flashcard
+      const fcCard = document.getElementById('fc-card');
+      function getFilteredCards() {
+        const q = (document.getElementById('fc-search').value || '').trim().toLowerCase();
+        const list = flashcardBank[currentFcLvl] || [];
+        if (!q) return list;
+        return list.filter(c => (c.kanji + c.yomikata + c.arti + c.romaji).toLowerCase().includes(q));
+      }
+
+      function renderFlashcard() {
+        const list = getFilteredCards();
+        document.getElementById('kanji-detail-box').classList.add('hidden');
+        fcCard.classList.remove('flipped');
+        if (list.length === 0) {
+          document.getElementById('fc-kanji').textContent = '—';
+          document.getElementById('fc-counter').textContent = '0 / 0';
+          return;
+        }
+        const idx = ((currentFcIdx % list.length) + list.length) % list.length;
+        const card = list[idx];
+        document.getElementById('fc-badge-front').textContent = 'JLPT ' + currentFcLvl;
+        document.getElementById('fc-badge-back').textContent = currentFcLvl + (card.kategori ? ' • ' + card.kategori : '');
+        document.getElementById('fc-kanji').textContent = card.kanji || card.yomikata;
+        document.getElementById('fc-yomi').textContent = card.yomikata || '-';
+        document.getElementById('fc-arti').textContent = '— ' + (card.arti || '-');
+        document.getElementById('fc-nuansa').textContent = 'Romaji: ' + (card.romaji || '-');
+        document.getElementById('fc-counter').textContent = (idx + 1) + ' / ' + list.length;
+        const kw = encodeURIComponent(card.kanji || card.yomikata);
+        document.getElementById('lnk-jisho').href = 'https://jisho.org/search/' + kw;
+        document.getElementById('lnk-mojidic').href = 'https://mojidic.com/';
+        document.getElementById('lnk-deepl').href = 'https://www.deepl.com/ja/translator#ja/id/' + kw;
+      }
+
+      fcCard.addEventListener('click', (e) => {
+        if (e.target.closest('a, button')) return;
+        fcCard.classList.toggle('flipped');
+      });
+      document.querySelectorAll('.fc-lvl').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.fc-lvl').forEach(b => { b.className = 'fc-lvl px-3.5 py-1.5 rounded-full text-xs font-bold surface-card'; });
+          btn.className = 'fc-lvl px-3.5 py-1.5 rounded-full text-xs font-bold btn-accent';
+          currentFcLvl = btn.dataset.fc;
+          currentFcIdx = 0;
+          renderFlashcard();
+        });
+      });
+      document.getElementById('fc-search').addEventListener('input', () => { currentFcIdx = 0; renderFlashcard(); });
+      document.getElementById('fc-known').addEventListener('click', () => { currentFcIdx++; renderFlashcard(); });
+      document.getElementById('fc-repeat').addEventListener('click', () => { currentFcIdx--; renderFlashcard(); });
+
+      document.getElementById('btn-kanji-detail').addEventListener('click', async () => {
+        const box = document.getElementById('kanji-detail-box');
+        const word = document.getElementById('fc-kanji').textContent;
+        box.classList.remove('hidden');
+        box.textContent = 'Mengambil On\'yomi & Kun\'yomi untuk ' + word + '...';
+        try {
+          const res = await fetch(API_URL + '?action=lookupKanji&q=' + encodeURIComponent(word));
+          const json = await res.json();
+          if (json.ok && json.chars && json.chars.length > 0) {
+            box.innerHTML = json.chars.map(ch => `
+              <div class="py-2 border-b last:border-none" style="border-color: var(--border-card);">
+                <div class="font-bold text-base"><span class="font-jp text-xl mr-2">${escHtml(ch.kanji)}</span> (${escHtml(ch.jlpt)}, ${escHtml(ch.stroke_count)} goresan)</div>
+                <div class="text-xs text-muted-theme mt-1"><strong>On'yomi:</strong> ${escHtml((ch.on_readings || []).join('、') || '-')}</div>
+                <div class="text-xs text-muted-theme"><strong>Kun'yomi:</strong> ${escHtml((ch.kun_readings || []).join('、') || '-')}</div>
+                <div class="text-xs mt-1"><strong>Arti:</strong> ${escHtml(ch.meanings_id || ch.meanings_en)}</div>
+              </div>`).join('');
+          } else {
+            box.textContent = 'Detail kanji tidak ditemukan atau belum tersedia.';
+          }
+        } catch (err) {
+          box.textContent = 'Gagal memuat detail kanji dari server.';
+        }
+      });
+      renderFlashcard();
+
+      // CBT Integration
+      function renderPackets() {
+        const listEl = document.getElementById('cbt-packet-list');
+        if (!examData || !examData.packets || examData.packets.length === 0) {
+          listEl.innerHTML = '<div class="p-4 rounded-xl surface-soft text-sm text-muted-theme">Belum ada paket ujian berstatus ACC di Sheet.</div>';
+          return;
+        }
+        const filtered = currentFilter === 'ALL' ? examData.packets : examData.packets.filter(p => p.level === currentFilter);
+        if (filtered.length === 0) {
+          listEl.innerHTML = '<div class="p-4 rounded-xl surface-soft text-sm text-muted-theme">Belum ada paket untuk level ' + escHtml(currentFilter) + '.</div>';
+          selectedPacket = null;
+          return;
+        }
+        if (!selectedPacket || !filtered.some(p => p.code === selectedPacket)) selectedPacket = filtered[0].code;
+        listEl.innerHTML = filtered.map(p => `
+          <button type="button" data-pkt="${escHtml(p.code)}" class="w-full text-left p-4 rounded-xl surface-soft flex items-center justify-between border-2 ${p.code === selectedPacket ? 'border-red-500' : 'border-transparent'}">
+            <div>
+              <div class="font-bold text-sm notranslate">${escHtml(p.code)}</div>
+              <div class="text-xs text-muted-theme">Level ${escHtml(p.level)}</div>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold btn-accent">${p.count} Soal</span>
+          </button>`).join('');
+        listEl.querySelectorAll('[data-pkt]').forEach(b => b.addEventListener('click', () => { selectedPacket = b.dataset.pkt; renderPackets(); }));
+      }
+
+      document.querySelectorAll('.cbt-filter').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.cbt-filter').forEach(b => { b.className = 'cbt-filter px-3.5 py-1.5 rounded-full text-xs font-bold surface-soft'; });
+          btn.className = 'cbt-filter px-3.5 py-1.5 rounded-full text-xs font-bold btn-accent';
+          currentFilter = btn.dataset.filter;
+          renderPackets();
+        });
+      });
+
+      function renderQuestion() {
+        const q = currentQuestions[currentQIdx];
+        if (!q) return;
+        document.getElementById('run-progress').textContent = 'Soal ' + (currentQIdx + 1) + ' / ' + currentQuestions.length;
+        const area = document.getElementById('run-question-area');
+        const opts = [q.Opsi_1, q.Opsi_2, q.Opsi_3, q.Opsi_4].filter(Boolean);
+        const bacaanHtml = q.Bacaan ? `<div class="wacana-box jp-paper mb-4">${formatJpText(q.Bacaan)}</div>` : '';
+        area.innerHTML = `
+          <div class="text-xs font-bold mb-2" style="color: var(--accent);">${escHtml(q.Bagian || '')} — ${escHtml(q.Jenis_Mondai || '')}</div>
+          ${bacaanHtml}
+          <div class="jp-paper text-base sm:text-lg leading-relaxed mb-4">
+            <span class="jlpt-qno">問${currentQIdx + 1}</span>
+            <span>${formatJpText(q.Pertanyaan || '')}</span>
+          </div>
+          <div class="space-y-2">
+            ${opts.map((opt, idx) => {
+              const val = String(idx + 1);
+              const picked = userAnswers[currentQIdx] === val;
+              return `<button type="button" data-pick="${val}" class="w-full text-left p-3.5 rounded-xl border text-sm jp-paper ${picked ? 'btn-accent border-transparent' : 'surface-soft'}">${val}. ${formatJpText(opt)}</button>`;
+            }).join('')}
+          </div>`;
+        area.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => {
+          userAnswers[currentQIdx] = b.dataset.pick;
+          renderQuestion();
+        }));
+      }
+
+      document.getElementById('btn-start-cbt').addEventListener('click', () => {
+        const nama = (document.getElementById('cbt-nama').value || '').trim();
+        const email = (document.getElementById('cbt-email').value || '').trim();
+        if (!nama || !email || !selectedPacket) return;
+        saveEmailLocal(email);
+        currentQuestions = (examData && examData.questionsByPacket && examData.questionsByPacket[selectedPacket]) || [];
+        if (currentQuestions.length === 0) return;
+        currentQIdx = 0;
+        userAnswers = {};
+        document.getElementById('cbt-lobby').classList.add('hidden');
+        document.getElementById('cbt-result').classList.add('hidden');
+        document.getElementById('cbt-runner').classList.remove('hidden');
+        document.getElementById('run-title').textContent = selectedPacket;
+        let secLeft = 3600;
+        clearInterval(timerId);
+        timerId = setInterval(() => {
+          secLeft = Math.max(0, secLeft - 1);
+          const m = String(Math.floor(secLeft / 60)).padStart(2, '0');
+          const s = String(secLeft % 60).padStart(2, '0');
+          document.getElementById('run-timer').textContent = m + ':' + s;
+        }, 1000);
+        renderQuestion();
+      });
+
+      document.getElementById('btn-q-prev').addEventListener('click', () => { if (currentQIdx > 0) { currentQIdx--; renderQuestion(); } });
+      document.getElementById('btn-q-next').addEventListener('click', () => { if (currentQIdx < currentQuestions.length - 1) { currentQIdx++; renderQuestion(); } });
+
+      document.getElementById('btn-submit-cbt').addEventListener('click', async () => {
+        clearInterval(timerId);
+        let correct = 0;
+        currentQuestions.forEach((q, idx) => { if (String(userAnswers[idx] || '') === String(q.Kunci || '').trim()) correct++; });
+        const total = currentQuestions.length;
+        const skor = Math.round((correct / Math.max(1, total)) * 180);
+        const pktObj = (examData.packets || []).find(p => p.code === selectedPacket) || { level: 'N1' };
+        const nama = document.getElementById('cbt-nama').value.trim();
+        const email = document.getElementById('cbt-email').value.trim();
+
+        saveAttemptLocal({ date: new Date().toLocaleString('id-ID'), email, paket: selectedPacket, level: pktObj.level, benar: correct, total, skor });
+
+        try {
+          await fetch(API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ nama, email, paket: selectedPacket, level: pktObj.level, skorTotal: skor, benar: correct, totalSoal: total, status: skor >= 100 ? 'PASS' : 'NOT PASS' })
+          });
+        } catch (e) {}
+
+        document.getElementById('cbt-runner').classList.add('hidden');
+        const resEl = document.getElementById('cbt-result');
+        resEl.classList.remove('hidden');
+        resEl.innerHTML = `
+          <div class="p-6 rounded-2xl surface-card text-center">
+            <h3 class="text-xl font-bold">Hasil Tryout: <span class="notranslate">${escHtml(selectedPacket)}</span> — <span class="notranslate">${escHtml(nama)}</span></h3>
+            <div class="text-4xl font-extrabold my-3" style="color: var(--accent);">${skor} / 180</div>
+            <p class="text-sm text-muted-theme">Benar ${correct} dari ${total} soal</p>
+            <button id="btn-back-lobby" type="button" class="mt-4 px-5 py-2.5 rounded-xl btn-accent text-xs font-bold">Kembali ke Daftar Paket</button>
+          </div>
+          ${currentQuestions.map((q, idx) => {
+            const ans = userAnswers[idx] || '-';
+            const ok = String(ans) === String(q.Kunci || '').trim();
+            return `
+              <div class="p-5 rounded-2xl surface-card">
+                <div class="font-bold text-sm mb-2">${ok ? '✅' : '❌'} 問${idx + 1} (${escHtml(q.Jenis_Mondai || '')}) — Jawaban Anda: ${escHtml(ans)} | Kunci: ${escHtml(q.Kunci || '-')}</div>
+                <div class="jp-paper text-sm mb-2">${formatJpText(q.Pertanyaan || '')}</div>
+                <div class="exp-box">${formatPenjelasanHtml(q.Penjelasan || q.Pembahasan || '')}</div>
+              </div>`;
+          }).join('')}`;
+        document.getElementById('btn-back-lobby').addEventListener('click', () => {
+          resEl.classList.add('hidden');
+          document.getElementById('cbt-lobby').classList.remove('hidden');
+        });
+      });
+
+      // LocalStorage History & Auto-Suggest Email
+      function saveEmailLocal(email) {
+        try {
+          const list = JSON.parse(localStorage.getItem('isnc_emails') || '[]');
+          localStorage.setItem('isnc_emails', JSON.stringify([email, ...list.filter(x => x !== email)].slice(0, 6)));
+          loadSavedEmails();
+        } catch (e) {}
+      }
+      function loadSavedEmails() {
+        try {
+          const list = JSON.parse(localStorage.getItem('isnc_emails') || '[]');
+          document.getElementById('saved-emails').innerHTML = list.map(em => '<option value="' + escHtml(em) + '"></option>').join('');
+          if (list.length > 0) {
+            if (!document.getElementById('email-input').value) document.getElementById('email-input').value = list[0];
+            if (!document.getElementById('cbt-email').value) document.getElementById('cbt-email').value = list[0];
+            renderStatsHistory(list[0]);
+          }
+        } catch (e) {}
+      }
+      function saveAttemptLocal(item) {
+        try {
+          const hist = JSON.parse(localStorage.getItem('isnc_history') || '[]');
+          hist.unshift(item);
+          localStorage.setItem('isnc_history', JSON.stringify(hist.slice(0, 50)));
+          renderStatsHistory(item.email);
+        } catch (e) {}
+      }
+      function renderStatsHistory(email) {
+        const box = document.getElementById('stats-history');
+        try {
+          const hist = JSON.parse(localStorage.getItem('isnc_history') || '[]');
+          const rows = email ? hist.filter(h => h.email.toLowerCase() === email.toLowerCase()) : hist;
+          if (rows.length === 0) {
+            box.innerHTML = '<div class="p-4 rounded-xl surface-soft text-xs text-muted-theme">Belum ada riwayat tryout tersimpan di perangkat ini untuk email tersebut.</div>';
+            return;
+          }
+          box.innerHTML = rows.map(r => `
+            <div class="p-3.5 rounded-xl surface-soft flex items-center justify-between text-xs sm:text-sm">
+              <div><strong class="notranslate">${escHtml(r.paket)}</strong> (${escHtml(r.level)})<div class="text-xs text-muted-theme">${escHtml(r.date)}</div></div>
+              <div class="text-right"><strong>${r.skor}/180</strong><div class="text-xs text-muted-theme">${r.benar}/${r.total} benar</div></div>
+            </div>`).join('');
+        } catch (e) {}
+      }
+
+      document.getElementById('email-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const em = document.getElementById('email-input').value.trim();
+        if (!em) return;
+        saveEmailLocal(em);
+        renderStatsHistory(em);
+      });
+      document.getElementById('btn-print-pdf').addEventListener('click', () => window.print());
+
+      // Drive Articles Tree
+      function renderTreeNode(node) {
+        let html = `<div class="pl-3 border-l" style="border-color: var(--border-card);"><div class="font-bold text-sm py-1">📁 ${escHtml(node.name)}</div>`;
+        (node.docs || []).forEach(d => {
+          html += `<div><button type="button" data-doc-id="${escHtml(d.id)}" class="py-1 text-xs underline" style="color: var(--accent);">📄 ${escHtml(d.title)}</button></div>`;
+        });
+        (node.folders || []).forEach(sub => { html += renderTreeNode(sub); });
+        html += '</div>';
+        return html;
+      }
+
+      async function loadInitialData() {
+        loadSavedEmails();
+        try {
+          const [resExam, resFc, resTree] = await Promise.all([
+            fetch(API_URL + '?action=getExamData').then(r => r.json()).catch(() => null),
+            fetch(API_URL + '?action=getKanjiFlashcards').then(r => r.json()).catch(() => null),
+            fetch(API_URL + '?action=getDriveTree').then(r => r.json()).catch(() => null)
+          ]);
+          if (resExam && resExam.ok) { examData = resExam; renderPackets(); }
+          if (resFc && resFc.ok && resFc.flashcards) { flashcardBank = resFc.flashcards; renderFlashcard(); }
+          if (resTree && resTree.ok && resTree.tree) {
+            const box = document.getElementById('drive-tree-box');
+            box.innerHTML = renderTreeNode(resTree.tree);
+            box.querySelectorAll('[data-doc-id]').forEach(b => b.addEventListener('click', async () => {
+              const viewer = document.getElementById('doc-viewer-box');
+              viewer.classList.remove('hidden');
+              viewer.textContent = 'Memuat isi dokumen...';
+              const dRes = await fetch(API_URL + '?action=getDocHtml&docId=' + encodeURIComponent(b.dataset.docId)).then(r => r.json()).catch(() => null);
+              if (dRes && dRes.ok) {
+                viewer.innerHTML = '<h3 class="text-lg font-bold">' + escHtml(dRes.title) + '</h3>' + (dRes.blocks || []).map(bl => {
+                  if (bl.kind === 'h') return '<h4 class="font-bold text-base mt-3">' + escHtml(bl.text) + '</h4>';
+                  if (bl.kind === 'li') return '<div class="pl-3">• ' + escHtml(bl.text) + '</div>';
+                  if (bl.kind === 'table') return '<div class="overflow-x-auto"><table class="w-full text-xs border">' + bl.rows.map(rw => '<tr>' + rw.map(c => '<td class="border p-1.5">' + escHtml(c) + '</td>').join('') + '</tr>').join('') + '</table></div>';
+                  return '<p class="text-sm leading-relaxed">' + escHtml(bl.text) + '</p>';
+                }).join('');
+              } else {
+                viewer.textContent = 'Gagal memuat dokumen.';
+              }
+            }));
+          }
+        } catch (e) {}
+      }
+
+      document.getElementById('btn-replay-intro').addEventListener('click', () => {
+        const stage = document.getElementById('hero-stage');
+        const hdr = document.getElementById('main-header');
+        stage.classList.remove('play-intro');
+        hdr.classList.remove('play-intro-header');
+        void stage.offsetWidth;
+        stage.classList.add('play-intro');
+        hdr.classList.add('play-intro-header');
+      });
+
+      const shell = document.getElementById('device-shell');
+      document.querySelectorAll('.dev-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.dev-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          shell.className = '';
+          if (btn.dataset.device !== 'full') shell.classList.add('sim-' + btn.dataset.device);
+        });
+      });
+
+      loadInitialData();
+    })();
+  </script>
+</body>
+</html>
