@@ -1,0 +1,2141 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Platform resmi 一意専心日本語クラス (Ichii Senshin Nihongo Class) — Tryout JLPT CBT N5–N1, Flashcard Kanji, dan Materi Bahasa Jepang." />
+  <meta property="og:title" content="一意専心 Nihongo Class — JLPT CBT &amp; Flashcard N5 ~ N1" />
+  <title>一意専心 Nihongo Class — JLPT N5 ~ N1</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif+JP:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #050507;
+      --bg-card: #0c0c12;
+      --bg-card-soft: #13131c;
+      --border-card: rgba(255, 255, 255, 0.12);
+      --text-main: #f8fafc;
+      --text-muted: #a1a1aa;
+      --accent: #ef233c;
+      --accent-hover: #dc2626;
+      --accent-soft: rgba(239, 35, 60, 0.22);
+      --accent-glow: rgba(239, 35, 60, 0.5);
+      --nav-bg: rgba(8, 8, 12, 0.42);
+      --pattern-color: #b91c1c;
+      --hero-bg: radial-gradient(ellipse at 50% 42%, #241226 0%, #120912 45%, #050507 100%);
+      --torii-color: #160407;
+      --torii-stroke: #7f1d1d;
+      --vignette: radial-gradient(ellipse at center 45%, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.58) 65%, rgba(0,0,0,0.92) 100%);
+    }
+
+    html[data-theme="light"] {
+      --bg-page: #f4f9fc;
+      --bg-card: #ffffff;
+      --bg-card-soft: #e8f4fa;
+      --border-card: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: rgba(2, 132, 199, 0.16);
+      --accent-glow: rgba(14, 165, 233, 0.4);
+      --nav-bg: rgba(15, 23, 42, 0.46);
+      --pattern-color: #0e7490;
+      --hero-bg: radial-gradient(ellipse at 50% 42%, #0e7490 0%, #0c4a6e 50%, #06283d 100%);
+      --torii-color: #b91c1c;
+      --torii-stroke: #7f1d1d;
+      --vignette: radial-gradient(ellipse at center 45%, rgba(12,74,110,0.18) 0%, rgba(12,74,110,0.55) 68%, rgba(7,45,72,0.88) 100%);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    /* Hide Google Translate top banner cleanly */
+    .goog-te-banner-frame.skiptranslate,
+    iframe.goog-te-banner-frame,
+    .VIpgJd-ZVi9od-ORHb-OEVmcd,
+    #goog-gt-tt,
+    .goog-te-balloon-frame {
+      display: none !important;
+      visibility: hidden !important;
+      height: 0 !important;
+    }
+    body { top: 0px !important; position: static !important; }
+
+    .font-jp, .jp-paper {
+      font-family: 'Noto Serif JP', 'Yu Mincho', 'Hiragino Mincho ProN', Georgia, serif;
+    }
+
+    /* Flush right-edge vertical tab header */
+    .top-nav-right {
+      position: fixed;
+      top: 12px;
+      right: 0;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+    .nav-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+    .nav-item-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+    .nav-pill {
+      width: 132px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      text-align: right;
+      gap: 6px;
+      padding: 7px 14px 7px 12px;
+      border-radius: 10px 0 0 10px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: rgba(255, 255, 255, 0.92);
+      background: var(--nav-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-right: none;
+      cursor: pointer;
+      transition: width 0.26s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, box-shadow 0.25s ease;
+      white-space: nowrap;
+    }
+    .nav-item-wrap:hover .nav-pill,
+    .nav-item-wrap.open .nav-pill {
+      width: 158px;
+      color: #ffffff;
+      border-color: var(--accent);
+      box-shadow: -4px 0 18px var(--accent-glow);
+    }
+    .nav-pill.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .nav-sub-list {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.32s ease, opacity 0.25s ease, margin-top 0.25s ease;
+    }
+    .nav-item-wrap:hover .nav-sub-list,
+    .nav-item-wrap.open .nav-sub-list {
+      max-height: 220px;
+      opacity: 1;
+      margin-top: 3px;
+    }
+    .nav-sub-btn {
+      width: 106px;
+      text-align: right;
+      padding: 5px 14px 5px 10px;
+      border-radius: 8px 0 0 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.88);
+      background: rgba(10, 10, 16, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-right: none;
+      cursor: pointer;
+      transition: width 0.2s ease, background-color 0.2s ease;
+      white-space: nowrap;
+    }
+    .nav-sub-btn:hover, .nav-sub-btn.active {
+      width: 118px;
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .theme-btn {
+      width: 132px;
+      text-align: right;
+      padding: 6px 14px 6px 12px;
+      border-radius: 10px 0 0 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--nav-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-right: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+    .theme-btn:hover { background: var(--accent); }
+
+    /* Full-frame Hero */
+    .hero-stage {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      background: var(--hero-bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 150px 20px 48px;
+      transition: background 0.4s ease;
+    }
+    .art-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      background: var(--vignette);
+      pointer-events: none;
+      z-index: 2;
+      transition: background 0.4s ease;
+    }
+
+    .iris-dark { display: block; }
+    .iris-light { display: none; }
+    html[data-theme="light"] .iris-dark { display: none; }
+    html[data-theme="light"] .iris-light { display: block; }
+
+    /* Intro & Human Blink Animations */
+    @keyframes glowSweep {
+      0% { transform: translateX(-120%) skewX(-18deg); opacity: 0; }
+      20% { opacity: 0.95; }
+      75% { opacity: 0.82; }
+      100% { transform: translateX(220%) skewX(-18deg); opacity: 0; }
+    }
+    @keyframes eyeRevealFade {
+      0%, 14% { opacity: 0.12; }
+      45%, 100% { opacity: 1; }
+    }
+    @keyframes eyelidIntroOpen {
+      0%, 16% { transform: translateY(0%); }
+      62%, 100% { transform: translateY(-105%); }
+    }
+    @keyframes eyelidHumanBlink {
+      0%, 64%, 72%, 100% { transform: translateY(-105%); }
+      67.5%, 68.5% { transform: translateY(0%); }
+    }
+    @keyframes irisDrift {
+      0%, 100% { transform: translate(0px, 0px); }
+      25% { transform: translate(-4px, 1px); }
+      50% { transform: translate(3px, -1px); }
+      75% { transform: translate(-2px, 0px); }
+    }
+    @keyframes irisGlowSweep {
+      0%, 100% { transform: translateX(-18px); opacity: 0.45; }
+      50% { transform: translateX(18px); opacity: 0.95; }
+    }
+    @keyframes kamonSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes eyeMistIgnite {
+      0%, 15% { opacity: 0; transform: scale(0.75); }
+      60% { opacity: 0.78; transform: scale(1.06); }
+      100% { opacity: 0.62; transform: scale(1); }
+    }
+    @keyframes floatSpark {
+      0% { transform: translateY(0px) translateX(0px); opacity: 0; }
+      20% { opacity: 0.85; }
+      80% { opacity: 0.65; }
+      100% { transform: translateY(-90px) translateX(14px); opacity: 0; }
+    }
+    @keyframes auraIgnite {
+      0%, 15% { opacity: 0; stroke-dashoffset: 1400; }
+      60% { opacity: 1; stroke-dashoffset: 0; }
+      100% { opacity: 0.85; stroke-dashoffset: 0; }
+    }
+    @keyframes textFromEyes {
+      0%, 50% { opacity: 0; filter: brightness(0.08) blur(8px); transform: translateY(-18px) scale(0.93); }
+      75% { opacity: 0.72; filter: brightness(0.55) blur(2px); transform: translateY(0px) scale(0.98); }
+      100% { opacity: 1; filter: brightness(1) blur(0px); transform: translateY(0px) scale(1); }
+    }
+    @keyframes headerReveal {
+      0%, 62% { opacity: 0; transform: translateY(-8px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .glow-beam {
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent 0%, var(--accent-soft) 35%, rgba(255, 255, 255, 0.75) 50%, var(--accent-soft) 65%, transparent 100%);
+      filter: blur(20px);
+      pointer-events: none;
+      z-index: 20;
+      opacity: 0;
+    }
+    .play-intro .glow-beam { animation: glowSweep 1.5s 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .eyelid-shutter { transform: translateY(-105%); }
+    .play-intro .eye-lid-group { animation: eyeRevealFade 1.5s 0.25s ease forwards; }
+    .play-intro .eyelid-shutter {
+      animation: eyelidIntroOpen 1.65s 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards, eyelidHumanBlink 10.5s 3.2s infinite ease-in-out;
+    }
+    .iris-group { animation: irisDrift 9s infinite ease-in-out; }
+    .iris-glow-sweep { animation: irisGlowSweep 4.8s ease-in-out infinite; }
+    .kamon-spin { animation: kamonSpin 36s linear infinite; }
+    .play-intro .eye-mist { transform-origin: center; animation: eyeMistIgnite 2.6s 0.4s ease forwards; }
+    .spark { animation: floatSpark 5.5s ease-in-out infinite; }
+    .aura-stroke { stroke-dasharray: 1400; }
+    .play-intro .aura-stroke { animation: auraIgnite 1.6s 0.32s ease forwards; }
+    .play-intro .hero-text-reveal { animation: textFromEyes 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .play-intro-header { animation: headerReveal 2.5s ease forwards; }
+
+    /* Surfaces */
+    .surface-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      color: var(--text-main);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+    .surface-soft {
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border-card);
+      color: var(--text-main);
+    }
+    .text-muted-theme { color: var(--text-muted); }
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+    .btn-accent:hover { background: var(--accent-hover); }
+
+    /* Views */
+    .view-panel { display: none; opacity: 0; transform: translateY(12px); transition: opacity 0.3s ease, transform 0.3s ease; }
+    .view-panel.active { display: block; opacity: 1; transform: translateY(0); }
+    .level-slide { animation: slideInCard 0.3s ease forwards; }
+    @keyframes slideInCard { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: translateX(0); } }
+
+    /* Official JLPT Booklet Paper Styling for CBT */
+    .jlpt-qno {
+      display: inline-block;
+      border: 1.5px solid currentColor;
+      padding: 1px 9px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border-radius: 3px;
+      margin-right: 8px;
+    }
+    .wacana-box {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1.5px solid #475569;
+      border-radius: 6px;
+      padding: 18px 20px;
+      line-height: 2.0;
+      font-size: 1rem;
+      max-height: 72vh;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+    @media (max-width: 820px) {
+      .wacana-box { max-height: none; }
+    }
+    .exp-box {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border-card);
+      font-size: 0.9rem;
+      line-height: 1.75;
+    }
+    .exp-head { font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+    .exp-sub {
+      padding-left: 12px;
+      border-left: 2px solid var(--accent);
+      margin: 4px 0;
+      color: var(--text-muted);
+    }
+
+    /* Flashcard 3D flip */
+    .flip-perspective { perspective: 1100px; }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      min-height: 300px;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+    .flip-card-inner.flipped { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 20px;
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .flip-back { transform: rotateY(180deg); align-items: flex-start; justify-content: space-between; }
+
+    /* Device simulator */
+    #device-shell { width: 100%; margin: 0 auto; min-height: 100vh; background: var(--bg-page); transition: max-width 0.35s ease; }
+    #device-shell.sim-mobile { max-width: 390px; margin: 20px auto 80px; border: 3px solid #3f3f46; border-radius: 34px; overflow: hidden; }
+    #device-shell.sim-tablet { max-width: 768px; margin: 20px auto 80px; border: 3px solid #3f4656; border-radius: 24px; overflow: hidden; }
+    #device-shell.sim-laptop { max-width: 1200px; margin: 18px auto 80px; border: 2px solid #3f3f46; border-radius: 16px; overflow: hidden; }
+    #device-shell.sim-tv { max-width: 1680px; margin: 14px auto 80px; border: 2px solid #52525b; border-radius: 10px; overflow: hidden; }
+
+    .device-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 14px;
+      z-index: 65;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 8px;
+      border-radius: 9999px;
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .dev-btn { padding: 5px 10px; border-radius: 9999px; font-size: 11px; font-weight: 600; color: #cbd5e1; background: transparent; border: none; cursor: pointer; }
+    .dev-btn.active { background: var(--accent); color: #ffffff; }
+
+
+    /* Mobile & Simulator Responsive Fixes */
+    #device-shell.sim-mobile {
+      max-width: 390px;
+      margin: 16px auto 84px;
+      border: 3px solid #3f3f46;
+      border-radius: 34px;
+      overflow-x: hidden;
+      overflow-y: visible;
+    }
+    #device-shell.sim-mobile .view-panel {
+      padding: 64px 16px 84px !important;
+      max-width: 100% !important;
+    }
+    #device-shell.sim-mobile .program-header-row {
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      gap: 12px !important;
+    }
+    #device-shell.sim-mobile #program-cards,
+    #device-shell.sim-mobile .cbt-grid-2 {
+      grid-template-columns: 1fr !important;
+      gap: 12px !important;
+    }
+    #device-shell.sim-mobile .hero-title {
+      font-size: 1.55rem !important;
+      line-height: 1.3 !important;
+    }
+    #device-shell.sim-tablet .view-panel {
+      padding: 72px 24px 88px !important;
+    }
+    #device-shell.sim-tablet #program-cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+    @media (max-width: 767px) {
+      .view-panel {
+        padding: 68px 16px 88px !important;
+      }
+      .device-bar {
+        display: none !important;
+      }
+    }
+
+
+    /* Kanji Grid: 10 per row, Transparent, Multi-directional Slow Glow (Redup -> Terang -> Hilang) */
+    @keyframes glowSweepLR {
+      0%, 100% { opacity: 0; transform: translateX(-120%); }
+      35% { opacity: 0.45; }
+      55% { opacity: 1; transform: translateX(0%); }
+      85% { opacity: 0.25; transform: translateX(120%); }
+    }
+    @keyframes glowSweepRL {
+      0%, 100% { opacity: 0; transform: translateX(120%); }
+      35% { opacity: 0.45; }
+      55% { opacity: 1; transform: translateX(0%); }
+      85% { opacity: 0.25; transform: translateX(-120%); }
+    }
+    @keyframes glowSweepTB {
+      0%, 100% { opacity: 0; transform: translateY(-120%); }
+      35% { opacity: 0.45; }
+      55% { opacity: 1; transform: translateY(0%); }
+      85% { opacity: 0.25; transform: translateY(120%); }
+    }
+    @keyframes glowSweepBT {
+      0%, 100% { opacity: 0; transform: translateY(120%); }
+      35% { opacity: 0.45; }
+      55% { opacity: 1; transform: translateY(0%); }
+      85% { opacity: 0.25; transform: translateY(-120%); }
+    }
+    @keyframes glowSweepDiag1 {
+      0%, 100% { opacity: 0; transform: translate(-110%, -110%); }
+      35% { opacity: 0.45; }
+      55% { opacity: 1; transform: translate(0%, 0%); }
+      85% { opacity: 0.25; transform: translate(110%, 110%); }
+    }
+    @keyframes glowSweepDiag2 {
+      0%, 100% { opacity: 0; transform: translate(110%, -110%); }
+      35% { opacity: 0.45; }
+      55% { opacity: 1; transform: translate(0%, 0%); }
+      85% { opacity: 0.25; transform: translate(-110%, 110%); }
+    }
+    .kanji-kanshudo-wrap {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 640px) {
+      .kanji-kanshudo-wrap { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+    }
+    #device-shell.sim-mobile .kanji-kanshudo-wrap {
+      grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+      gap: 6px !important;
+    }
+    .kanji-tile-blue {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      color: #ffffff;
+      border-radius: 8px;
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      border: 1px solid rgba(239, 68, 68, 0.26);
+      overflow: hidden;
+      cursor: pointer;
+      z-index: 1;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .kanji-tile-blue::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle, rgba(239, 68, 68, 0.95) 0%, rgba(255, 77, 109, 0.55) 38%, transparent 70%);
+      animation-duration: var(--g-dur, 5.5s);
+      animation-delay: var(--g-del, 0s);
+      animation-iteration-count: infinite;
+      animation-timing-function: ease-in-out;
+      z-index: -2;
+      pointer-events: none;
+    }
+    .kanji-tile-blue::after {
+      content: "";
+      position: absolute;
+      inset: 1.5px;
+      border-radius: 6.5px;
+      background: rgba(12, 6, 10, 0.88);
+      z-index: -1;
+    }
+    .kanji-tile-blue.glow-lr::before { animation-name: glowSweepLR; }
+    .kanji-tile-blue.glow-rl::before { animation-name: glowSweepRL; }
+    .kanji-tile-blue.glow-tb::before { animation-name: glowSweepTB; }
+    .kanji-tile-blue.glow-bt::before { animation-name: glowSweepBT; }
+    .kanji-tile-blue.glow-d1::before { animation-name: glowSweepDiag1; }
+    .kanji-tile-blue.glow-d2::before { animation-name: glowSweepDiag2; }
+
+    .kanji-tile-blue:hover, .kanji-tile-blue.active {
+      transform: translateY(-2px) scale(1.06);
+      border-color: #ef4444;
+      box-shadow: 0 0 18px rgba(239, 68, 68, 0.72);
+    }
+    body.theme-light .kanji-tile-blue {
+      color: #0369a1;
+      border-color: rgba(2, 132, 199, 0.28);
+    }
+    body.theme-light .kanji-tile-blue::before {
+      background: radial-gradient(circle, rgba(2, 132, 199, 0.92) 0%, rgba(56, 189, 248, 0.55) 38%, transparent 70%);
+    }
+    body.theme-light .kanji-tile-blue::after {
+      background: rgba(248, 252, 255, 0.94);
+    }
+    body.theme-light .kanji-tile-blue:hover, body.theme-light .kanji-tile-blue.active {
+      border-color: #0284c7;
+      box-shadow: 0 0 18px rgba(2, 132, 199, 0.65);
+    }
+    .coming-soon-badge {
+      background: linear-gradient(90deg, rgba(239,68,68,0.18), rgba(245,158,11,0.28), rgba(239,68,68,0.18));
+      border: 1px solid rgba(239,68,68,0.45);
+      color: #fca5a5;
+      letter-spacing: 0.14em;
+    }
+    body.theme-light .coming-soon-badge {
+      background: linear-gradient(90deg, rgba(2,132,199,0.12), rgba(56,189,248,0.22), rgba(2,132,199,0.12));
+      border-color: rgba(2,132,199,0.45);
+      color: #0369a1;
+    }
+
+
+    .lang-select {
+      width: 132px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: right;
+      background: rgba(15, 10, 18, 0.38);
+      backdrop-filter: blur(8px);
+      color: var(--text-main);
+      border: 1px solid var(--border-card);
+      cursor: pointer;
+      outline: none;
+    }
+    body.theme-light .lang-select {
+      background: rgba(255, 255, 255, 0.55);
+    }
+    #google_translate_element, .skiptranslate { display: none !important; }
+    body { top: 0px !important; }
+
+    @media print {
+      .top-nav-right, .device-bar, .no-print { display: none !important; }
+      body, #device-shell { background: #ffffff !important; color: #000000 !important; }
+      .surface-card, .surface-soft { background: #ffffff !important; color: #000000 !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Flush Right-Edge Vertical Header -->
+  <header id="main-header" class="top-nav-right play-intro-header no-print" aria-label="Navigasi Utama">
+    <div class="flex flex-col items-end gap-1">
+      <select id="lang-switcher" class="lang-select notranslate" aria-label="Pilih Bahasa Website">
+        <option value="id">🌐 Indonesia</option>
+        <option value="en">🌐 English</option>
+        <option value="ja">🌐 日本語</option>
+        <option value="vi">🌐 Tiếng Việt</option>
+        <option value="ko">🌐 한국어</option>
+        <option value="th">🌐 ไทย</option>
+        <option value="ms">🌐 Melayu</option>
+      </select>
+      <div id="google_translate_element"></div>
+      <button id="theme-toggle" type="button" class="theme-btn" aria-label="Ganti Tema Dark atau Light">🌙 Dark</button>
+      <button id="mobile-menu-btn" type="button" class="md:hidden theme-btn" aria-label="Buka Menu">☰ Menu</button>
+    </div>
+
+    <nav id="right-nav-list" class="hidden md:flex nav-stack">
+      <div class="nav-item-wrap">
+        <button type="button" class="nav-pill active" data-view="home">Beranda</button>
+      </div>
+      <div class="nav-item-wrap">
+        <button type="button" class="nav-pill" data-view="program" data-lvl-pick="N5">JLPT N5</button>
+        <div class="nav-sub-list">
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N5" data-sec-pick="Kanji">Kanji</button>
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N5" data-sec-pick="Moji Goi">Moji Goi</button>
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N5" data-sec-pick="Bunpou">Bunpou</button>
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N5" data-sec-pick="Dokkai">Dokkai</button>
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N5" data-sec-pick="Choukai">Choukai</button>
+        </div>
+      </div>
+      <div class="nav-item-wrap">
+        <button type="button" class="nav-pill" data-view="program" data-lvl-pick="N4">JLPT N4</button>
+        <div class="nav-sub-list">
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N4" data-sec-pick="Kanji">Kanji</button>
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N4" data-sec-pick="Moji Goi">Moji Goi</button>
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N4" data-sec-pick="Bunpou">Bunpou</button>
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N4" data-sec-pick="Dokkai">Dokkai</button>
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N4" data-sec-pick="Choukai">Choukai</button>
+        </div>
+      </div>
+      <div class="nav-item-wrap">
+        <button type="button" class="nav-pill" data-view="program" data-lvl-pick="N3">JLPT N3</button>
+        <div class="nav-sub-list">
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N3" data-sec-pick="Kanji">Kanji</button>
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N3" data-sec-pick="Moji Goi">Moji Goi</button>
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N3" data-sec-pick="Bunpou">Bunpou</button>
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N3" data-sec-pick="Dokkai">Dokkai</button>
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N3" data-sec-pick="Choukai">Choukai</button>
+        </div>
+      </div>
+      <div class="nav-item-wrap">
+        <button type="button" class="nav-pill" data-view="program" data-lvl-pick="N2">JLPT N2</button>
+        <div class="nav-sub-list">
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N2" data-sec-pick="Kanji">Kanji</button>
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N2" data-sec-pick="Moji Goi">Moji Goi</button>
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N2" data-sec-pick="Bunpou">Bunpou</button>
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N2" data-sec-pick="Dokkai">Dokkai</button>
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N2" data-sec-pick="Choukai">Choukai</button>
+        </div>
+      </div>
+      <div class="nav-item-wrap">
+        <button type="button" class="nav-pill" data-view="program" data-lvl-pick="N1">JLPT N1</button>
+        <div class="nav-sub-list">
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N1" data-sec-pick="Kanji">Kanji</button>
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N1" data-sec-pick="Moji Goi">Moji Goi</button>
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N1" data-sec-pick="Bunpou">Bunpou</button>
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N1" data-sec-pick="Dokkai">Dokkai</button>
+          <button type="button" class="nav-sub-btn" data-view="program" data-lvl-pick="N1" data-sec-pick="Choukai">Choukai</button>
+        </div>
+      </div>
+      <div class="nav-item-wrap">
+        <button type="button" class="nav-pill" data-view="flashcard">Flashcard</button>
+      </div>
+      <div class="nav-item-wrap">
+        <button type="button" class="nav-pill" data-view="cbt">Tryout CBT</button>
+      </div>
+      <div class="nav-item-wrap">
+        <button type="button" class="nav-pill" data-view="artikel">Tentang Jepang</button>
+      </div>
+      <div class="nav-item-wrap">
+        <button type="button" class="nav-pill" data-view="stats">Statistik PDF</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="hidden fixed top-20 right-0 z-60 flex-col items-end gap-1 no-print">
+    <div class="nav-item-wrap"><button type="button" class="nav-pill active" data-view="home">Beranda</button></div>
+    <div class="nav-item-wrap"><button type="button" class="nav-pill" data-view="program" data-lvl-pick="N5">JLPT N5–N1</button></div>
+    <div class="nav-item-wrap"><button type="button" class="nav-pill" data-view="flashcard">Flashcard</button></div>
+    <div class="nav-item-wrap"><button type="button" class="nav-pill" data-view="cbt">Tryout CBT</button></div>
+    <div class="nav-item-wrap"><button type="button" class="nav-pill" data-view="artikel">Tentang Jepang</button></div>
+    <div class="nav-item-wrap"><button type="button" class="nav-pill" data-view="stats">Statistik PDF</button></div>
+  </div>
+
+  <!-- Device Preview Switcher -->
+  <div class="device-bar no-print" role="group" aria-label="Preview Ukuran Layar">
+    <span class="text-[11px] text-slate-300 pl-2 pr-1 hidden sm:inline">Layar:</span>
+    <button type="button" class="dev-btn active" data-device="full">Penuh</button>
+    <button type="button" class="dev-btn" data-device="mobile">HP</button>
+    <button type="button" class="dev-btn" data-device="tablet">Tab</button>
+    <button type="button" class="dev-btn" data-device="laptop">Laptop</button>
+    <button type="button" class="dev-btn" data-device="tv">TV</button>
+  </div>
+
+  <main id="device-shell">
+
+    <!-- VIEW 1: BERANDA FULL FRAME -->
+    <section id="view-home" class="view-panel active">
+      <div id="hero-stage" class="hero-stage play-intro">
+        <div class="glow-beam" aria-hidden="true"></div>
+
+        <div class="absolute top-5 left-5 z-20 flex items-center gap-2.5">
+          <span id="brand-logo-wrap" class="inline-flex items-center justify-center w-7 h-7 rounded-full border border-white/30 bg-black/35 text-white font-jp text-xs font-bold overflow-hidden">
+            <span id="brand-logo-fallback">一</span>
+            <img id="brand-logo-img" src="" alt="Logo Ichii Senshin" class="hidden w-full h-full object-cover" />
+          </span>
+          <span class="font-jp text-xs sm:text-sm tracking-wide text-white/90 font-semibold notranslate">一意専心 Nihongo Class</span>
+        </div>
+
+        <div class="art-layer" aria-hidden="true">
+          <svg class="w-full h-full" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="seigaiha" width="60" height="30" patternUnits="userSpaceOnUse">
+                <circle cx="30" cy="30" r="28" stroke="var(--pattern-color)" stroke-width="1.4" opacity="0.45" fill="none" />
+                <circle cx="30" cy="30" r="20" stroke="var(--pattern-color)" stroke-width="1.4" opacity="0.45" fill="none" />
+                <circle cx="30" cy="30" r="12" stroke="var(--pattern-color)" stroke-width="1.4" opacity="0.45" fill="none" />
+                <circle cx="0" cy="15" r="28" stroke="var(--pattern-color)" stroke-width="1.4" opacity="0.45" fill="none" />
+                <circle cx="60" cy="15" r="28" stroke="var(--pattern-color)" stroke-width="1.4" opacity="0.45" fill="none" />
+              </pattern>
+              <radialGradient id="crimsonIris" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ff9b85" />
+                <stop offset="35%" stop-color="#ff2a3c" />
+                <stop offset="78%" stop-color="#9b0014" />
+                <stop offset="100%" stop-color="#1a0004" />
+              </radialGradient>
+              <radialGradient id="blueIris" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#e0f2fe" />
+                <stop offset="35%" stop-color="#0ea5e9" />
+                <stop offset="78%" stop-color="#0369a1" />
+                <stop offset="100%" stop-color="#082f49" />
+              </radialGradient>
+              <radialGradient id="kamonGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fef08a" stop-opacity="0.95" />
+                <stop offset="65%" stop-color="#eab308" stop-opacity="0.45" />
+                <stop offset="100%" stop-color="#eab308" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="eyeAuraMist" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.72" />
+                <stop offset="55%" stop-color="var(--accent)" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="var(--accent)" stop-opacity="0" />
+              </radialGradient>
+              <filter id="softGlowBlur" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="8" result="blur" />
+                <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+              </filter>
+              <linearGradient id="seigaihaFade" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#000000" stop-opacity="0.1" />
+                <stop offset="55%" stop-color="#ffffff" stop-opacity="0.55" />
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0.95" />
+              </linearGradient>
+              <mask id="seigaihaMask"><rect width="1200" height="720" fill="url(#seigaihaFade)" /></mask>
+              <clipPath id="leftEyeClip"><path d="M300,248 C355,202 450,202 505,248 C452,290 355,290 300,248 Z" /></clipPath>
+              <clipPath id="rightEyeClip"><path d="M695,248 C750,202 845,202 900,248 C845,290 748,290 695,248 Z" /></clipPath>
+              <clipPath id="tornWindow">
+                <path d="M-20,152 L150,122 L295,166 L455,112 L605,158 L770,116 L920,154 L1080,118 L1220,152 L1220,358 L1075,334 L920,364 L760,330 L600,366 L430,332 L270,362 L120,334 L-20,358 Z" />
+              </clipPath>
+            </defs>
+
+            <rect width="1200" height="720" fill="url(#seigaiha)" mask="url(#seigaihaMask)" opacity="0.88" />
+            <path d="M-20,-20 L1220,-20 L1220,152 L1080,118 L920,154 L770,116 L605,158 L455,112 L295,166 L150,122 L-20,152 Z" fill="var(--hero-bg)" opacity="0.86" />
+
+            <g opacity="0.9">
+              <path d="M75,418 Q185,436 295,418 L286,438 Q185,452 84,438 Z" fill="var(--torii-color)" stroke="var(--torii-stroke)" stroke-width="2" />
+              <rect x="96" y="458" width="178" height="14" rx="2" fill="var(--torii-color)" stroke="var(--torii-stroke)" stroke-width="1.5" />
+              <rect x="122" y="436" width="16" height="230" fill="var(--torii-color)" stroke="var(--torii-stroke)" stroke-width="1.5" />
+              <rect x="232" y="436" width="16" height="230" fill="var(--torii-color)" stroke="var(--torii-stroke)" stroke-width="1.5" />
+            </g>
+
+            <g opacity="0.92">
+              <g transform="translate(865, 138)">
+                <circle cx="0" cy="0" r="68" fill="url(#kamonGlow)" />
+                <g class="kamon-spin">
+                  <circle cx="0" cy="0" r="38" stroke="#fde68a" stroke-width="4.5" fill="rgba(20,10,5,0.45)" />
+                  <path d="M0,-6 C-18,-10 -22,-28 0,-32 C22,-28 18,-10 0,-6 Z" fill="#fde68a" opacity="0.9" />
+                  <path d="M-5,3 C-16,18 -30,12 -26,-8 C-16,-16 -5,-6 -5,3 Z" fill="#fde68a" opacity="0.9" />
+                  <path d="M5,3 C16,18 30,12 26,-8 C16,-16 5,-6 5,3 Z" fill="#fde68a" opacity="0.9" />
+                </g>
+              </g>
+              <g transform="translate(995, 322)">
+                <circle cx="0" cy="0" r="54" fill="url(#kamonGlow)" />
+                <g class="kamon-spin" style="animation-direction: reverse; animation-duration: 44s;">
+                  <circle cx="0" cy="0" r="30" stroke="#fde68a" stroke-width="3.5" fill="rgba(20,10,5,0.45)" />
+                  <circle cx="0" cy="-12" r="9" fill="#fde68a" opacity="0.88" />
+                  <circle cx="0" cy="12" r="9" fill="#fde68a" opacity="0.88" />
+                  <circle cx="-12" cy="0" r="9" fill="#fde68a" opacity="0.88" />
+                  <circle cx="12" cy="0" r="9" fill="#fde68a" opacity="0.88" />
+                </g>
+              </g>
+            </g>
+
+            <g clip-path="url(#tornWindow)">
+              <ellipse class="eye-mist" cx="405" cy="248" rx="145" ry="66" fill="url(#eyeAuraMist)" />
+              <ellipse class="eye-mist" cx="795" cy="248" rx="145" ry="66" fill="url(#eyeAuraMist)" />
+              <path class="eye-mist" d="M350,248 Q265,240 165,212 Q255,254 345,260 Z" fill="var(--accent)" filter="url(#softGlowBlur)" opacity="0.55" />
+              <path class="eye-mist" d="M850,248 Q935,240 1035,212 Q945,254 855,260 Z" fill="var(--accent)" filter="url(#softGlowBlur)" opacity="0.55" />
+
+              <g class="eye-lid-group">
+                <path d="M300,248 C355,202 450,202 505,248 C452,290 355,290 300,248 Z" fill="#09040a" stroke="#020204" stroke-width="7" />
+                <g clip-path="url(#leftEyeClip)">
+                  <g class="iris-group">
+                    <circle class="iris-dark" cx="405" cy="248" r="40" fill="url(#crimsonIris)" />
+                    <circle class="iris-light" cx="405" cy="248" r="40" fill="url(#blueIris)" />
+                    <ellipse class="iris-glow-sweep" cx="405" cy="244" rx="13" ry="28" fill="#ffffff" opacity="0.28" />
+                    <circle cx="405" cy="248" r="15" fill="#070204" />
+                    <circle cx="389" cy="233" r="7.5" fill="#ffffff" opacity="0.92" />
+                    <circle cx="422" cy="261" r="4" fill="#e0f2fe" opacity="0.82" />
+                  </g>
+                  <rect class="eyelid-shutter" x="295" y="196" width="215" height="102" fill="#07040a" />
+                </g>
+                <path d="M288,241 C350,190 455,192 515,241" stroke="#030305" stroke-width="11" stroke-linecap="round" />
+
+                <path d="M695,248 C750,202 845,202 900,248 C845,290 748,290 695,248 Z" fill="#09040a" stroke="#020204" stroke-width="7" />
+                <g clip-path="url(#rightEyeClip)">
+                  <g class="iris-group">
+                    <circle class="iris-dark" cx="795" cy="248" r="40" fill="url(#crimsonIris)" />
+                    <circle class="iris-light" cx="795" cy="248" r="40" fill="url(#blueIris)" />
+                    <ellipse class="iris-glow-sweep" cx="795" cy="244" rx="13" ry="28" fill="#ffffff" opacity="0.28" />
+                    <circle cx="795" cy="248" r="15" fill="#070204" />
+                    <circle cx="779" cy="233" r="7.5" fill="#ffffff" opacity="0.92" />
+                    <circle cx="812" cy="261" r="4" fill="#e0f2fe" opacity="0.82" />
+                  </g>
+                  <rect class="eyelid-shutter" x="690" y="196" width="215" height="102" fill="#07040a" />
+                </g>
+                <path d="M685,241 C745,192 850,190 912,241" stroke="#030305" stroke-width="11" stroke-linecap="round" />
+              </g>
+            </g>
+
+            <path class="aura-stroke" d="M-20,152 L150,122 L295,166 L455,112 L605,158 L770,116 L920,154 L1080,118 L1220,152" stroke="var(--accent)" stroke-width="2.6" stroke-linejoin="round" fill="none" opacity="0.9" />
+            <path class="aura-stroke" d="M-20,358 L120,334 L270,362 L430,332 L600,366 L760,330 L920,364 L1075,334 L1220,358" stroke="var(--accent)" stroke-width="2.6" stroke-linejoin="round" fill="none" opacity="0.9" />
+
+            <g fill="#fef08a">
+              <circle class="spark" cx="260" cy="480" r="2.2" style="animation-delay:0s;" />
+              <circle class="spark" cx="420" cy="540" r="1.8" style="animation-delay:1.1s;" />
+              <circle class="spark" cx="610" cy="510" r="2.4" style="animation-delay:2.2s;" />
+              <circle class="spark" cx="780" cy="495" r="2.0" style="animation-delay:0.7s;" />
+              <circle class="spark" cx="930" cy="530" r="2.5" style="animation-delay:1.8s;" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="hero-vignette" aria-hidden="true"></div>
+
+        <div class="hero-text-reveal text-center max-w-3xl mx-auto z-10 mt-28 sm:mt-36">
+          <p class="text-[11px] sm:text-xs uppercase tracking-[0.26em] text-sky-300 font-semibold mb-2">
+            JLPT TUTORIAL &amp; CBT PLATFORM • N5 ~ N1
+          </p>
+          <h1 class="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-tight drop-shadow-lg">
+            ICHII SENSHIN NIHONGO CLASS
+          </h1>
+          <div class="font-jp text-lg sm:text-2xl text-white/95 font-bold mt-1">一意専心</div>
+
+          <h2 class="mt-4 text-lg sm:text-2xl font-bold text-white leading-snug">
+            Selamat Datang di Website Ichii Senshin Nihongo Class
+          </h2>
+          <p class="mt-2 text-xs sm:text-sm text-slate-200/90 max-w-xl mx-auto leading-relaxed">
+            Fokus tunggal &amp; dedikasi penuh untuk menaklukkan JLPT N5 hingga N1 lewat Tryout CBT, Flashcard, dan Statistik Belajar.
+          </p>
+
+          <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+            <button type="button" data-jump="cbt" class="btn-accent px-6 py-2.5 rounded-full font-semibold text-xs sm:text-sm transition">
+              Mulai Tryout CBT
+            </button>
+            <button type="button" data-jump="flashcard" class="px-5 py-2.5 rounded-full bg-black/55 hover:bg-black/75 text-white font-semibold text-xs sm:text-sm border border-white/25 transition">
+              Buka Flashcard N5–N1
+            </button>
+            <button type="button" data-jump="program" class="px-5 py-2.5 rounded-full bg-black/45 hover:bg-black/65 text-slate-100 font-semibold text-xs sm:text-sm border border-white/20 transition">
+              Jelajahi Materi
+            </button>
+          </div>
+
+          <p class="mt-8 text-[10px] sm:text-xs tracking-widest text-slate-300/80 uppercase">
+            Created by Surya Haryanto | <span class="font-jp">スルヤハルヤント</span>
+          </p>
+          <div id="home-sosmed-bar" class="mt-4 flex flex-wrap items-center justify-center gap-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: PROGRAM N5-N1 -->
+    <section id="view-program" class="view-panel min-h-screen px-5 pt-20 pb-24 max-w-5xl mx-auto pr-16 md:pr-44">
+      <div class="program-header-row flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="text-xs uppercase tracking-[0.2em] font-semibold" style="color: var(--accent);">Kurikulum Lengkap</p>
+          <h2 class="text-2xl sm:text-3xl font-bold mt-1">Materi JLPT N5 ~ N1</h2>
+          <p class="text-sm text-muted-theme mt-1">Pilih level atau sub-bagian untuk melihat materi &amp; latihan.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" class="lvl-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold btn-accent transition" data-lvl="N5">N5</button>
+          <button type="button" class="lvl-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold surface-card transition" data-lvl="N4">N4</button>
+          <button type="button" class="lvl-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold surface-card transition" data-lvl="N3">N3</button>
+          <button type="button" class="lvl-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold surface-card transition" data-lvl="N2">N2</button>
+          <button type="button" class="lvl-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold surface-card transition" data-lvl="N1">N1</button>
+        </div>
+      </div>
+      <div id="program-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- VIEW 3: FLASHCARD N5-N1 + KANJI DETAIL -->
+    <section id="view-flashcard" class="view-panel min-h-screen px-5 pt-20 pb-24 max-w-3xl mx-auto pr-16 md:pr-44">
+      <div class="text-center mb-5">
+        <p class="text-xs uppercase tracking-[0.2em] font-semibold" style="color: var(--accent);">Database Kanji N5–N1</p>
+        <h2 class="text-2xl sm:text-3xl font-bold mt-1">Flashcard Depan &amp; Belakang</h2>
+        <p class="text-sm text-muted-theme mt-1">Terhubung ke Google Sheets Kanji Anda. Ketuk kartu untuk membalik.</p>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-2 mb-4">
+        <button type="button" class="fc-lvl px-3.5 py-1.5 rounded-full text-xs font-bold btn-accent" data-fc="N5">N5</button>
+        <button type="button" class="fc-lvl px-3.5 py-1.5 rounded-full text-xs font-bold surface-card" data-fc="N4">N4</button>
+        <button type="button" class="fc-lvl px-3.5 py-1.5 rounded-full text-xs font-bold surface-card" data-fc="N3">N3</button>
+        <button type="button" class="fc-lvl px-3.5 py-1.5 rounded-full text-xs font-bold surface-card" data-fc="N2">N2</button>
+        <button type="button" class="fc-lvl px-3.5 py-1.5 rounded-full text-xs font-bold surface-card" data-fc="N1">N1</button>
+      </div>
+
+      <div class="mb-4">
+        <input id="fc-search" type="text" placeholder="Cari kanji / arti / romaji..." class="w-full px-4 py-2.5 rounded-xl surface-soft text-sm focus:outline-none" />
+      </div>
+
+      <div class="flip-perspective">
+        <div id="fc-card" class="flip-card-inner" tabindex="0" role="button" aria-label="Balik kartu flashcard">
+          <div class="flip-face surface-card shadow-2xl">
+            <span id="fc-badge-front" class="px-3 py-1 rounded-full text-xs font-bold mb-4" style="background: var(--accent-soft); color: var(--accent);">JLPT N5</span>
+            <div id="fc-kanji" class="font-jp text-5xl sm:text-6xl font-bold tracking-wider">時間</div>
+            <p class="text-xs text-muted-theme mt-6">Ketuk kartu untuk melihat cara baca &amp; arti ↻</p>
+          </div>
+          <div class="flip-face flip-back surface-card shadow-2xl text-left">
+            <div class="w-full flex items-center justify-between pb-3 border-b" style="border-color: var(--border-card);">
+              <div>
+                <span id="fc-yomi" class="text-lg font-bold" style="color: var(--accent);">じかん</span>
+                <span id="fc-arti" class="ml-2 text-sm font-semibold">— Waktu, jam</span>
+              </div>
+              <span id="fc-badge-back" class="text-xs text-muted-theme">N5</span>
+            </div>
+            <p id="fc-nuansa" class="text-sm text-muted-theme leading-relaxed my-2">Kategori: KB • Romaji: JIKAN</p>
+            <div class="w-full flex flex-wrap gap-2 mt-2">
+              <button id="btn-kanji-detail" type="button" class="px-3 py-1.5 rounded-lg btn-accent text-xs font-semibold">
+                Cek On'yomi &amp; Kun'yomi
+              </button>
+              <a id="lnk-jisho" target="_blank" rel="noopener" href="https://jisho.org/" class="px-3 py-1.5 rounded-lg surface-soft text-xs font-semibold">Jisho ↗</a>
+              <a id="lnk-mojidic" target="_blank" rel="noopener" href="https://mojidic.com/" class="px-3 py-1.5 rounded-lg surface-soft text-xs font-semibold">Mojidic ↗</a>
+              <a id="lnk-deepl" target="_blank" rel="noopener" href="https://www.deepl.com/ja/translator" class="px-3 py-1.5 rounded-lg surface-soft text-xs font-semibold">DeepL ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="kanji-detail-box" class="hidden mt-4 p-4 rounded-2xl surface-card text-sm"></div>
+
+      <div class="mt-5 flex items-center justify-between gap-3">
+        <button id="fc-repeat" type="button" class="flex-1 py-3 rounded-xl surface-card text-sm font-semibold">← Sebelumnya</button>
+        <span id="fc-counter" class="text-xs text-muted-theme px-2">1 / 1</span>
+        <button id="fc-known" type="button" class="flex-1 py-3 rounded-xl btn-accent text-sm font-semibold">Berikutnya →</button>
+      </div>
+    </section>
+
+    <!-- VIEW 4: TRYOUT CBT (TERHUBUNG KE APPS SCRIPT + BUKU JLPT) -->
+    <section id="view-cbt" class="view-panel min-h-screen px-5 pt-20 pb-24 max-w-4xl mx-auto pr-16 md:pr-44">
+      <div id="cbt-lobby" class="p-6 sm:p-8 rounded-2xl surface-card">
+        <p class="text-xs uppercase tracking-[0.2em] font-semibold" style="color: var(--accent);">Simulasi Ujian Resmi — Full Set</p>
+        <h2 class="text-2xl font-bold mt-1">Tryout CBT Full Set Soal (N5–N1)</h2>
+        <p class="text-xs sm:text-sm text-muted-theme mt-1">Khusus simulasi paket lengkap (Moji・Goi, Bunpou, Dokkai, Choukai) dengan timer resmi JLPT.</p>
+
+        <div class="cbt-grid-2 mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-muted-theme mb-1">Nama Lengkap</label>
+            <input id="cbt-nama" type="text" placeholder="Masukkan nama lengkap Anda" class="w-full px-3.5 py-2.5 rounded-xl surface-soft text-sm focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-muted-theme mb-1">Email</label>
+            <input id="cbt-email" list="saved-emails" type="email" placeholder="nama@email.com" class="w-full px-3.5 py-2.5 rounded-xl surface-soft text-sm focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="mt-4 flex flex-wrap gap-2">
+          <button type="button" class="cbt-filter px-3.5 py-1.5 rounded-full text-xs font-bold btn-accent" data-filter="ALL">Semua</button>
+          <button type="button" class="cbt-filter px-3.5 py-1.5 rounded-full text-xs font-bold surface-soft" data-filter="N5">N5</button>
+          <button type="button" class="cbt-filter px-3.5 py-1.5 rounded-full text-xs font-bold surface-soft" data-filter="N4">N4</button>
+          <button type="button" class="cbt-filter px-3.5 py-1.5 rounded-full text-xs font-bold surface-soft" data-filter="N3">N3</button>
+          <button type="button" class="cbt-filter px-3.5 py-1.5 rounded-full text-xs font-bold surface-soft" data-filter="N2">N2</button>
+          <button type="button" class="cbt-filter px-3.5 py-1.5 rounded-full text-xs font-bold surface-soft" data-filter="N1">N1</button>
+        </div>
+
+        <div id="cbt-packet-list" class="mt-4 space-y-2.5">
+          <div class="p-4 rounded-xl surface-soft text-sm text-muted-theme">Memuat daftar paket ujian dari server...</div>
+        </div>
+
+        <button id="btn-start-cbt" type="button" class="mt-5 w-full py-3 rounded-xl btn-accent font-bold text-sm">
+          Mulai Ujian Sekarang
+        </button>
+      </div>
+
+      <!-- Exam Runner -->
+      <div id="cbt-runner" class="hidden space-y-4">
+        <div class="p-4 rounded-2xl surface-card flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div id="run-title" class="font-bold text-sm sm:text-base notranslate">JLPT Tryout</div>
+            <div id="run-progress" class="text-xs text-muted-theme">Soal 1 / 1</div>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="run-timer" class="px-3 py-1 rounded-lg surface-soft font-mono font-bold text-sm">00:00</span>
+            <button id="btn-submit-cbt" type="button" class="px-4 py-2 rounded-xl btn-accent text-xs font-bold">Kumpulkan</button>
+          </div>
+        </div>
+
+        <div id="run-question-area" class="p-5 sm:p-6 rounded-2xl surface-card"></div>
+
+        <div class="flex items-center justify-between gap-3">
+          <button id="btn-q-prev" type="button" class="px-5 py-2.5 rounded-xl surface-card text-sm font-semibold">← Sebelumnya</button>
+          <button id="btn-q-next" type="button" class="px-5 py-2.5 rounded-xl btn-accent text-sm font-semibold">Berikutnya →</button>
+        </div>
+      </div>
+
+      <!-- Exam Result -->
+      <div id="cbt-result" class="hidden space-y-4"></div>
+    </section>
+
+    <!-- VIEW 5: ARTIKEL & REFERENSI GOOGLE DRIVE -->
+    <section id="view-artikel" class="view-panel min-h-screen px-5 pt-20 pb-24 max-w-4xl mx-auto pr-16 md:pr-44">
+      <div class="p-6 sm:p-8 rounded-2xl surface-card text-center">
+        <p class="text-xs uppercase tracking-[0.2em] font-semibold" style="color: var(--accent);">Google Drive &amp; Docs</p>
+        <h2 class="text-2xl font-bold mt-1">Tentang Jepang</h2>
+        <p class="text-sm text-muted-theme mt-1">Pilih kategori utama di bawah untuk membuka sub-bagian dan dokumen di dalamnya.</p>
+        <div id="drive-breadcrumb" class="mt-5 flex flex-wrap items-center justify-center gap-2 text-xs"></div>
+        <div id="drive-tree-box" class="mt-4 flex flex-wrap items-stretch justify-center gap-3 text-sm">Memuat daftar folder &amp; dokumen...</div>
+        <div id="doc-viewer-box" class="hidden mt-6 p-5 rounded-xl surface-soft space-y-3 text-left"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 6: STATISTIK & PDF PER-PERANGKAT -->
+    <section id="view-stats" class="view-panel min-h-screen px-5 pt-20 pb-24 max-w-3xl mx-auto pr-16 md:pr-44">
+      <div class="p-6 sm:p-8 rounded-2xl surface-card">
+        <p class="text-xs uppercase tracking-[0.2em] font-semibold" style="color: var(--accent);">Penyimpanan Lokal Perangkat</p>
+        <h2 class="text-2xl font-bold mt-1">Statistik Nilai &amp; Download PDF</h2>
+        <p class="text-sm text-muted-theme mt-2">
+          Riwayat nilai dan email tersimpan lokal di HP/laptop masing-masing murid. Di perangkat yang sama, email otomatis disarankan.
+        </p>
+
+        <form id="email-form" class="mt-5 flex flex-col sm:flex-row gap-2.5 no-print">
+          <input id="email-input" list="saved-emails" type="email" required placeholder="Masukkan email Anda..." class="flex-1 px-4 py-3 rounded-xl surface-soft text-sm focus:outline-none" />
+          <datalist id="saved-emails"></datalist>
+          <button type="submit" class="px-5 py-3 rounded-xl btn-accent font-semibold text-sm">Cek Statistik</button>
+        </form>
+
+        <div id="stats-history" class="mt-5 space-y-2"></div>
+
+        <div class="mt-5 p-4 rounded-xl surface-soft flex items-center justify-between gap-3 no-print">
+          <div>
+            <div class="text-sm font-semibold">Laporan Statistik Tryout</div>
+            <div class="text-xs text-muted-theme">Cetak / simpan PDF langsung di perangkat Anda</div>
+          </div>
+          <button id="btn-print-pdf" type="button" class="px-4 py-2 rounded-lg btn-accent font-bold text-xs">Download PDF</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const API_URL = 'https://script.google.com/macros/s/AKfycbykduAlJY7GQK3MQHtQVlqNddZLe4serO82ma7hRUtf12Y02JgdOHB0hBFJQBhiYAvk/exec';
+
+      const programData = {
+        N5: [
+          { title: 'KANJI N5', desc: '±100 Kanji dasar kehidupan sehari-hari & cara baca on/kun.' },
+          { title: 'MOJI GOI N5', desc: 'Kosakata inti pemula (waktu, keluarga, aktivitas harian).' },
+          { title: 'BUNPOU N5', desc: 'Pola kalimat dasar partikel は・が・を・に・で dan bentuk て/ない.' },
+          { title: 'DOKKAI N5', desc: 'Pemahaman teks pendek dan pengumuman sederhana.' },
+          { title: 'CHOUKAI N5', desc: 'Latihan menyimak percakapan lambat & jelas.' }
+        ],
+        N4: [
+          { title: 'KANJI N4', desc: '±300 Kanji dasar lanjutan untuk kalimat sehari-hari.' },
+          { title: 'MOJI GOI N4', desc: 'Kosakata kerja, sifat, dan ungkapan umum.' },
+          { title: 'BUNPOU N4', desc: 'Bentuk pasif, kausatif, pengandaian たら・ば・なら.' },
+          { title: 'DOKKAI N4', desc: 'Bacaan pendek hingga menengah sekitar topik keseharian.' },
+          { title: 'CHOUKAI N4', desc: 'Menyimak percakapan situasi sekolah, toko, dan kerja.' }
+        ],
+        N3: [
+          { title: 'KANJI N3', desc: '±650 Kanji jembatan menuju tingkat menengah-atas.' },
+          { title: 'MOJI GOI N3', desc: 'Sinonim, kolokasi umum, dan kosakata abstrak ringan.' },
+          { title: 'BUNPOU N3', desc: 'Ekspresi nuansa pembicara (はず・わけ・ことにする).' },
+          { title: 'DOKKAI N3', desc: 'Esai pendek, artikel ringan, dan pencarian informasi.' },
+          { title: 'CHOUKAI N3', desc: 'Menyimak percakapan kecepatan natural.' }
+        ],
+        N2: [
+          { title: 'KANJI N2', desc: '±1.000 Kanji berita, bisnis, dan artikel umum.' },
+          { title: 'MOJI GOI N2', desc: 'Kata majemuk, onomatope, dan penggunaan kata tepat.' },
+          { title: 'BUNPOU N2', desc: 'Tata bahasa formal tulisan dan percakapan bisnis.' },
+          { title: 'DOKKAI N2', desc: 'Analisis opini, esai menengah-panjang, dan perbandingan.' },
+          { title: 'CHOUKAI N2', desc: 'Menyimak rapat, berita singkat, dan argumen tersirat.' }
+        ],
+        N1: [
+          { title: 'KANJI N1', desc: '±2.000+ Kanji sastra, esai kritis, dan istilah akademis.' },
+          { title: 'MOJI GOI N1', desc: 'Nuansa halus, idiom Yojijukugo, dan kosakata tingkat lanjut.' },
+          { title: 'BUNPOU N1', desc: 'Struktur klasik modern & penanda logika kompleks.' },
+          { title: 'DOKKAI N1', desc: 'Esai filosofis, kritik sosial/sains, dan maksud penulis.' },
+          { title: 'CHOUKAI N1', desc: 'Menyimak diskusi cepat, kuliah, dan maksud tersembunyi.' }
+        ]
+      };
+
+      const fallbackFlashcards = {
+        N5: [{ kanji: '時間', yomikata: 'じかん', arti: 'Waktu, jam', romaji: 'JIKAN', kategori: 'KB' }],
+        N4: [{ kanji: '別に', yomikata: 'べつに', arti: 'Khususnya / Tidak istimewa', romaji: 'BETSU NI', kategori: 'F' }],
+        N3: [{ kanji: '毎晩', yomikata: 'まいばん', arti: 'Setiap malam', romaji: 'MAIBAN', kategori: 'F' }],
+        N2: [{ kanji: '一応', yomikata: 'いちおう', arti: 'Sementara / Secara garis besar', romaji: 'ICHIOU', kategori: 'F' }],
+        N1: [{ kanji: '把握', yomikata: 'はあく', arti: 'Memahami menyeluruh', romaji: 'HAAKU', kategori: 'KB' }]
+      };
+
+      let flashcardBank = fallbackFlashcards;
+      let currentFcLvl = 'N5';
+      let currentFcIdx = 0;
+      let activeProgLvl = 'N5';
+      let activeProgSec = 'ALL';
+      let driveTree = null;
+      let bunpouSheetItems = [];
+      const jlptKanjiCache = {
+        N5: ['人','一','日','大','年','出','本','中','子','見','国','上','分','生','行','二','間','時','気','十','女','三','前','入','小','後','長','下','学','月','何','来','話','山','高','今','書','五','名','金','男','外','四','先','川','東','聞','語','九','食','八','水','天','木','六','万','白','七','円','電','父','北','車','母','半','百','土','西','読','千','校','右','南','左','友','火','毎','雨','休','午']
+      };
+
+      let examData = null;
+      let selectedPacket = null;
+      let currentFilter = 'ALL';
+      let currentQuestions = [];
+      let currentQIdx = 0;
+      let userAnswers = {};
+      let timerId = null;
+
+      function escHtml(str) {
+        return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function formatJpText(str) {
+        return escHtml(str).replace(/([^\s《》]+)《([^》]+)》/g, '<ruby>$1<rt>$2</rt></ruby>');
+      }
+
+      function formatPenjelasanHtml(raw) {
+        if (!raw) return '';
+        const cleaned = String(raw).replace(/\*\*/g, '').replace(/^\s*\*\s*/gm, '');
+        const lines = cleaned.split(/\r?\n/);
+        return lines.map(line => {
+          const t = line.trim();
+          if (!t) return '<div style="height:6px;"></div>';
+          if (/^(?:\d+\s*答え|🗺️|🔗)/.test(t)) return '<div class="exp-head">' + formatJpText(t) + '</div>';
+          if (/^(?:[1-4]：|•|Langkah\s)/i.test(t)) return '<div class="exp-sub">' + formatJpText(t) + '</div>';
+          const formatted = formatJpText(t).replace(/^((?:🔍|💡|🔗|❌|📍|🧠|✅)\s*[^:：]+[:：]|(?:Yomikata|Berasal dari Kanji|Derived from Kanji|Pemahaman Absurd[^:]*|コロケーション|慣用句|Trik Pra-Baca[^:]*|Peta Paragraf[^:]*)[:：])/i, '<strong>$1</strong>');
+          return '<div>' + formatted + '</div>';
+        }).join('');
+      }
+
+      // Theme Toggle
+      const themeBtn = document.getElementById('theme-toggle');
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        themeBtn.textContent = theme === 'light' ? '☀️ Light' : '🌙 Dark';
+        try { localStorage.setItem('isnc_theme', theme); } catch (e) {}
+      }
+      themeBtn.addEventListener('click', () => {
+        applyTheme((document.documentElement.getAttribute('data-theme') || 'dark') === 'dark' ? 'light' : 'dark');
+      });
+      try {
+        const st = localStorage.getItem('isnc_theme');
+        if (st === 'light' || st === 'dark') applyTheme(st);
+      } catch (e) {}
+
+      // Navigation
+      function switchView(viewName, pickedLvl, pickedSec) {
+        document.querySelectorAll('.view-panel').forEach(el => el.classList.remove('active'));
+        const target = document.getElementById('view-' + viewName);
+        if (target) target.classList.add('active');
+
+        if (viewName === 'program') {
+          if (pickedLvl) activeProgLvl = pickedLvl;
+          activeProgSec = pickedSec || 'ALL';
+          renderProgram(activeProgLvl, activeProgSec);
+          document.querySelectorAll('.lvl-tab').forEach(t => {
+            t.className = t.dataset.lvl === activeProgLvl
+              ? 'lvl-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold btn-accent transition'
+              : 'lvl-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold surface-card transition';
+          });
+        }
+
+        document.querySelectorAll('[data-view]').forEach(btn => {
+          if (btn.classList.contains('nav-sub-btn')) {
+            btn.classList.toggle('active', viewName === 'program' && btn.dataset.lvlPick === activeProgLvl && btn.dataset.secPick === activeProgSec);
+          } else if (viewName === 'program' && btn.dataset.lvlPick) {
+            btn.classList.toggle('active', btn.dataset.lvlPick === activeProgLvl);
+          } else {
+            btn.classList.toggle('active', btn.dataset.view === viewName && !btn.dataset.lvlPick);
+          }
+        });
+
+        const mm = document.getElementById('mobile-menu');
+        if (mm) { mm.classList.add('hidden'); mm.classList.remove('flex'); }
+        updateLocationHash(viewName, lvl, sec);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('[data-view]').forEach(btn => btn.addEventListener('click', () => {
+        switchView(btn.dataset.view, btn.dataset.lvlPick || null, btn.dataset.secPick || null);
+      }));
+      document.querySelectorAll('[data-jump]').forEach(btn => btn.addEventListener('click', () => switchView(btn.dataset.jump)));
+
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        const mm = document.getElementById('mobile-menu');
+        const h = mm.classList.contains('hidden');
+        mm.classList.toggle('hidden', !h);
+        mm.classList.toggle('flex', h);
+      });
+
+      // Helper URL Hash terpisah untuk setiap bagian
+      function getSectionSlug(sec) {
+        return String(sec || 'ALL').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      }
+      function updateLocationHash(viewName, lvl, sec) {
+        let h = '#' + viewName;
+        if (viewName === 'program' && lvl) {
+          h = '#' + lvl.toLowerCase() + (sec && sec !== 'ALL' ? '-' + getSectionSlug(sec) : '');
+        }
+        if (window.location.hash !== h) {
+          try { history.replaceState(null, '', h); } catch (e) {}
+        }
+      }
+
+      function collectDrivePdfs(node, out = []) {
+        if (!node) return out;
+        (node.pdfs || []).forEach(p => out.push(p));
+        (node.folders || []).forEach(f => collectDrivePdfs(f, out));
+        return out;
+      }
+
+      // Runner latihan soal khusus 1 bagian (untuk Dokkai & Choukai)
+      function renderMiniPractice(box, title, matched) {
+        if (!box) return;
+        if (!matched || matched.length === 0) {
+          box.innerHTML = `<div class="p-4 rounded-xl surface-soft text-sm text-muted-theme">Belum ada soal untuk bagian ${escHtml(title)} di database CBT.</div>`;
+          return;
+        }
+        let idx = 0;
+        const answers = {};
+        function drawQ() {
+          const q = matched[idx];
+          const opts = [q.Opsi_1, q.Opsi_2, q.Opsi_3, q.Opsi_4].filter(Boolean);
+          const picked = answers[idx];
+          const kunci = String(q.Kunci || '').trim();
+          const bacaanHtml = q.Bacaan ? `<div class="wacana-box jp-paper mb-3">${formatJpText(q.Bacaan)}</div>` : '';
+          box.innerHTML = `
+            <div class="p-4 sm:p-5 rounded-xl surface-soft space-y-3">
+              <div class="flex items-center justify-between text-xs text-muted-theme">
+                <span class="font-bold" style="color: var(--accent);">${escHtml(title)}</span>
+                <span>Soal ${idx + 1} / ${matched.length}</span>
+              </div>
+              ${bacaanHtml}
+              <div class="jp-paper text-sm sm:text-base leading-relaxed">
+                <span class="jlpt-qno">問${idx + 1}</span>
+                <span>${formatJpText(q.Pertanyaan || '')}</span>
+              </div>
+              <div class="space-y-2">
+                ${opts.map((opt, i) => {
+                  const val = String(i + 1);
+                  const isPicked = picked === val;
+                  return `<button type="button" data-mp-pick="${val}" class="w-full text-left p-3 rounded-xl border text-sm jp-paper ${isPicked ? 'btn-accent border-transparent' : 'surface-card'}">${val}. ${formatJpText(opt)}</button>`;
+                }).join('')}
+              </div>
+              ${picked ? `<div class="exp-box text-xs">${picked === kunci ? '✅ Benar!' : '❌ Kurang tepat (Kunci: ' + escHtml(kunci) + ')'}<br>${formatPenjelasanHtml(q.Penjelasan || q.Pembahasan || '')}</div>` : ''}
+              <div class="flex justify-between gap-2 pt-1">
+                <button type="button" id="mp-prev" class="px-4 py-2 rounded-lg surface-card text-xs font-semibold">← Sebelumnya</button>
+                <button type="button" id="mp-next" class="px-4 py-2 rounded-lg btn-accent text-xs font-semibold">Berikutnya →</button>
+              </div>
+            </div>`;
+          box.querySelectorAll('[data-mp-pick]').forEach(b => b.addEventListener('click', () => {
+            answers[idx] = b.dataset.mpPick;
+            drawQ();
+          }));
+          const pr = document.getElementById('mp-prev');
+          const nx = document.getElementById('mp-next');
+          if (pr) pr.addEventListener('click', () => { if (idx > 0) { idx--; drawQ(); } });
+          if (nx) nx.addEventListener('click', () => { if (idx < matched.length - 1) { idx++; drawQ(); } });
+        }
+        drawQ();
+      }
+
+      // A. KANJI (10 per baris, border glow acak multi-arah, detail besar rata tengah di atas)
+      async function renderKanjiSection(container, lvl, item) {
+        container.innerHTML = `
+          <div class="level-slide p-5 sm:p-7 rounded-2xl surface-card space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-bold" style="background: var(--accent-soft); color: var(--accent);">Daftar Kanji • ${lvl}</span>
+              <button type="button" id="btn-show-all-sec" class="text-xs font-semibold underline text-muted-theme">Lihat Semua Bagian ${lvl}</button>
+            </div>
+            <div>
+              <h3 class="text-xl sm:text-2xl font-bold">${item.title}</h3>
+              <p class="text-sm text-muted-theme mt-1">${item.desc} Klik kanji untuk melihat detail lengkapnya di atas.</p>
+            </div>
+            <div id="kanshudo-detail-panel" class="hidden p-6 rounded-2xl surface-soft text-center space-y-4 border" style="border-color: var(--border-card);"></div>
+            <div id="kanshudo-grid-wrap" class="p-4 rounded-xl surface-soft kanji-kanshudo-wrap">
+              <span class="text-xs text-muted-theme col-span-full text-center">Memuat daftar Kanji ${lvl}...</span>
+            </div>
+          </div>`;
+        document.getElementById('btn-show-all-sec').addEventListener('click', () => switchView('program', lvl, 'ALL'));
+
+        let list = jlptKanjiCache[lvl];
+        if (!list) {
+          try {
+            const num = lvl.replace(/[^1-5]/g, '');
+            const r = await fetch('https://kanjiapi.dev/v1/kanji/jlpt-' + num);
+            if (r.ok) { list = await r.json(); jlptKanjiCache[lvl] = list; }
+          } catch (e) {}
+          if (!list) {
+            try {
+              const r2 = await fetch(API_URL + '?action=getJlptKanji&level=' + lvl);
+              const j2 = await r2.json();
+              if (j2 && j2.ok && j2.kanji) { list = j2.kanji; jlptKanjiCache[lvl] = list; }
+            } catch (e) {}
+          }
+        }
+        const wrap = document.getElementById('kanshudo-grid-wrap');
+        const detailEl = document.getElementById('kanshudo-detail-panel');
+        if (!wrap) return;
+        if (!list || list.length === 0) {
+          wrap.innerHTML = '<span class="text-xs text-muted-theme col-span-full text-center">Daftar Kanji belum tersedia.</span>';
+          return;
+        }
+        const dirs = ['glow-lr', 'glow-rl', 'glow-tb', 'glow-bt', 'glow-d1', 'glow-d2'];
+        wrap.innerHTML = list.map((k, i) => {
+          const dir = dirs[Math.floor(Math.random() * dirs.length)];
+          const dur = (3.8 + Math.random() * 4.4).toFixed(2) + 's';
+          const del = (-Math.random() * 5).toFixed(2) + 's';
+          return `<button type="button" class="kanji-tile-blue ${dir}" style="--g-dur:${dur};--g-del:${del};" data-k="${escHtml(k)}">${escHtml(k)}</button>`;
+        }).join('');
+
+        wrap.querySelectorAll('.kanji-tile-blue').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            wrap.querySelectorAll('.kanji-tile-blue').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const ch = btn.dataset.k;
+            detailEl.classList.remove('hidden');
+            detailEl.innerHTML = `<div class="text-sm text-muted-theme">Mengambil detail Kanji <strong>${escHtml(ch)}</strong>...</div>`;
+            detailEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            try {
+              const res = await fetch(API_URL + '?action=lookupKanji&q=' + encodeURIComponent(ch));
+              const j = await res.json();
+              const info = (j && j.chars && j.chars[0]) ? j.chars[0] : null;
+              if (info) {
+                detailEl.innerHTML = `
+                  <div class="flex flex-col items-center justify-center gap-3">
+                    <div class="kanji-tile-blue glow-d1" style="width:96px;height:96px;font-size:3.25rem;--g-dur:4.5s;">${escHtml(info.kanji)}</div>
+                    <div class="font-bold text-xl sm:text-2xl">${escHtml(info.meanings_id || info.meanings_en || '-')}</div>
+                    <div class="text-xs sm:text-sm text-muted-theme">${info.stroke_count || '-'} Goresan • ${escHtml(info.jlpt || lvl)}</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-xl text-sm mt-1">
+                      <div class="p-3 rounded-xl surface-card"><strong>On'yomi</strong><div class="mt-1 font-jp text-base">${escHtml((info.on_readings || []).join('、') || '-')}</div></div>
+                      <div class="p-3 rounded-xl surface-card"><strong>Kun'yomi</strong><div class="mt-1 font-jp text-base">${escHtml((info.kun_readings || []).join('、') || '-')}</div></div>
+                    </div>
+                    <div class="flex flex-wrap justify-center gap-2 pt-1">
+                      <a href="https://www.kanshudo.com/kanji/${encodeURIComponent(ch)}" target="_blank" rel="noopener" class="px-4 py-1.5 rounded-lg surface-card text-xs font-semibold">Kanshudo</a>
+                      <a href="https://jisho.org/search/${encodeURIComponent(ch)}" target="_blank" rel="noopener" class="px-4 py-1.5 rounded-lg surface-card text-xs font-semibold">Jisho</a>
+                    </div>
+                  </div>`;
+              } else {
+                detailEl.innerHTML = `<div class="text-sm">Kanji <strong class="text-2xl">${escHtml(ch)}</strong> — <a href="https://www.kanshudo.com/kanji/${encodeURIComponent(ch)}" target="_blank" rel="noopener" class="underline" style="color:var(--accent);">Buka di Kanshudo</a></div>`;
+              }
+            } catch (e) {
+              detailEl.innerHTML = `<div class="text-sm">Kanji <strong class="text-2xl">${escHtml(ch)}</strong> — <a href="https://www.kanshudo.com/kanji/${encodeURIComponent(ch)}" target="_blank" rel="noopener" class="underline" style="color:var(--accent);">Buka di Kanshudo</a></div>`;
+            }
+          });
+        });
+      }
+
+      // B. MOJI GOI (Kosakata dari Google Sheets + Flashcard langsung di tempat)
+      function renderMojiGoiSection(container, lvl, item) {
+        const list = flashcardBank[lvl] || [];
+        let mgIdx = 0;
+        container.innerHTML = `
+          <div class="level-slide p-5 sm:p-7 rounded-2xl surface-card space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-bold" style="background: var(--accent-soft); color: var(--accent);">Kosakata &amp; Flashcard • ${lvl}</span>
+              <button type="button" id="btn-show-all-sec" class="text-xs font-semibold underline text-muted-theme">Lihat Semua Bagian ${lvl} →</button>
+            </div>
+            <div>
+              <h3 class="text-xl sm:text-2xl font-bold">${item.title}</h3>
+              <p class="text-sm text-muted-theme mt-1">Kosakata diambil langsung dari Google Sheets Anda (${list.length} entri) lengkap dengan Flashcard interaktif.</p>
+            </div>
+            <div id="mg-flashcard-box" class="p-5 rounded-2xl surface-soft text-center space-y-3 cursor-pointer" title="Klik untuk membalik kartu">
+              <div class="text-xs font-semibold text-muted-theme" id="mg-fc-meta">Memuat...</div>
+              <div class="font-jp text-4xl font-bold" id="mg-fc-front">—</div>
+              <div class="hidden text-sm space-y-1" id="mg-fc-back">
+                <div class="font-bold text-base" style="color: var(--accent);" id="mg-fc-yomi"></div>
+                <div class="font-semibold" id="mg-fc-arti"></div>
+                <div class="text-xs text-muted-theme" id="mg-fc-romaji"></div>
+              </div>
+              <div class="text-[11px] text-muted-theme">Ketuk kotak untuk membalik Flashcard ↻</div>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <button type="button" id="mg-prev" class="px-4 py-2 rounded-xl surface-soft text-xs font-semibold">← Sebelumnya</button>
+              <span id="mg-counter" class="text-xs text-muted-theme">0 / 0</span>
+              <button type="button" id="mg-next" class="px-4 py-2 rounded-xl btn-accent text-xs font-semibold">Berikutnya →</button>
+            </div>
+            <input id="mg-search" type="text" placeholder="Cari kosakata / yomikata / arti di ${lvl}..." class="w-full px-3.5 py-2 rounded-xl surface-soft text-sm focus:outline-none" />
+            <div id="mg-vocab-list" class="max-h-72 overflow-y-auto space-y-1.5 pr-1"></div>
+          </div>`;
+
+        document.getElementById('btn-show-all-sec').addEventListener('click', () => switchView('program', lvl, 'ALL'));
+        const fcBox = document.getElementById('mg-flashcard-box');
+        const fcBack = document.getElementById('mg-fc-back');
+        fcBox.addEventListener('click', () => fcBack.classList.toggle('hidden'));
+
+        function getFiltered() {
+          const q = (document.getElementById('mg-search').value || '').trim().toLowerCase();
+          return q ? list.filter(c => (c.kanji + c.yomikata + c.arti + c.romaji).toLowerCase().includes(q)) : list;
+        }
+        function drawMg() {
+          const items = getFiltered();
+          fcBack.classList.add('hidden');
+          if (items.length === 0) {
+            document.getElementById('mg-fc-front').textContent = '—';
+            document.getElementById('mg-fc-meta').textContent = 'Kosakata kosong';
+            document.getElementById('mg-counter').textContent = '0 / 0';
+            document.getElementById('mg-vocab-list').innerHTML = '';
+            return;
+          }
+          const idx = ((mgIdx % items.length) + items.length) % items.length;
+          const cur = items[idx];
+          document.getElementById('mg-fc-meta').textContent = lvl + (cur.kategori ? ' • ' + cur.kategori : '');
+          document.getElementById('mg-fc-front').textContent = cur.kanji || cur.yomikata;
+          document.getElementById('mg-fc-yomi').textContent = cur.yomikata || '-';
+          document.getElementById('mg-fc-arti').textContent = cur.arti || '-';
+          document.getElementById('mg-fc-romaji').textContent = 'Romaji: ' + (cur.romaji || '-');
+          document.getElementById('mg-counter').textContent = (idx + 1) + ' / ' + items.length;
+          document.getElementById('mg-vocab-list').innerHTML = items.slice(0, 60).map((c, i) => `
+            <button type="button" data-mg-jump="${i}" class="w-full text-left px-3 py-2 rounded-lg surface-soft text-xs flex items-center justify-between gap-2">
+              <span><strong class="font-jp text-sm">${escHtml(c.kanji || c.yomikata)}</strong> <span class="text-muted-theme">(${escHtml(c.yomikata)})</span></span>
+              <span class="truncate max-w-[50%]">${escHtml(c.arti)}</span>
+            </button>`).join('');
+          document.querySelectorAll('[data-mg-jump]').forEach(b => b.addEventListener('click', () => {
+            mgIdx = Number(b.dataset.mgJump);
+            drawMg();
+          }));
+        }
+        document.getElementById('mg-prev').addEventListener('click', () => { mgIdx--; drawMg(); });
+        document.getElementById('mg-next').addEventListener('click', () => { mgIdx++; drawMg(); });
+        document.getElementById('mg-search').addEventListener('input', () => { mgIdx = 0; drawMg(); });
+        drawMg();
+      }
+
+      // C. BUNPOU (Kotak ber-header + link YouTube + file PDF dari Google Drive)
+      function renderBunpouSection(container, lvl, item) {
+        const sheetCards = bunpouSheetItems.filter(b => b.level === lvl);
+        const drivePdfs = collectDrivePdfs(driveTree).filter(p => p.title.toUpperCase().includes(lvl) || p.title.toUpperCase().includes('BUNPOU'));
+        const allPdfs = drivePdfs.length > 0 ? drivePdfs : collectDrivePdfs(driveTree);
+
+        const defaultCards = [
+          { header: 'Materi Inti ' + item.title, desc: item.desc, youtube: 'https://www.youtube.com/@ichiisenshinnihongoclass', pdf: allPdfs[0] ? allPdfs[0].downloadUrl : '' }
+        ];
+        const cards = sheetCards.length > 0 ? sheetCards : defaultCards;
+
+        container.innerHTML = `
+          <div class="level-slide p-5 sm:p-7 rounded-2xl surface-card space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-bold" style="background: var(--accent-soft); color: var(--accent);">Materi Tata Bahasa • ${lvl}</span>
+              <button type="button" id="btn-show-all-sec" class="text-xs font-semibold underline text-muted-theme">Lihat Semua Bagian ${lvl} →</button>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold">${item.title}</h3>
+            <div class="space-y-3">
+              ${cards.map(c => `
+                <div class="rounded-xl overflow-hidden border" style="border-color: var(--border-card);">
+                  <div class="px-4 py-2.5 font-bold text-sm" style="background: var(--accent-soft); color: var(--accent);">${escHtml(c.header)}</div>
+                  <div class="p-4 surface-soft space-y-3">
+                    <p class="text-xs sm:text-sm text-muted-theme">${escHtml(c.desc || '')}</p>
+                    <div class="flex flex-wrap gap-2">
+                      ${c.youtube ? `<a href="${escHtml(c.youtube)}" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-lg btn-accent text-xs font-semibold">▶ Video YouTube ↗</a>` : ''}
+                      ${c.pdf ? `<a href="${escHtml(c.pdf)}" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-lg surface-card text-xs font-semibold">📄 Download PDF Drive ↗</a>` : ''}
+                    </div>
+                  </div>
+                </div>`).join('')}
+            </div>
+            ${allPdfs.length > 0 ? `
+              <div class="pt-2 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-muted-theme">File PDF Google Drive Tersedia</div>
+                ${allPdfs.map(pdf => `
+                  <a href="${escHtml(pdf.downloadUrl || pdf.viewUrl)}" target="_blank" rel="noopener" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl surface-soft text-xs font-semibold">
+                    <span>📕 ${escHtml(pdf.title)}</span>
+                    <span style="color:var(--accent);">Download PDF ↗</span>
+                  </a>`).join('')}
+              </div>` : ''}
+          </div>`;
+        document.getElementById('btn-show-all-sec').addEventListener('click', () => switchView('program', lvl, 'ALL'));
+      }
+
+      // D. DOKKAI (Daftar Part/Paket Dokkai dari CBT; klik langsung kerjakan Dokkai saja)
+      function renderDokkaiSection(container, lvl, item) {
+        const allPkts = (examData && examData.questionsByPacket) ? examData.questionsByPacket : {};
+        const dokkaiParts = [];
+        Object.keys(allPkts).forEach(code => {
+          const qs = (allPkts[code] || []).filter(q => {
+            const qLvl = String(q.Level || '').toUpperCase();
+            const qBag = (String(q.Bagian || '') + ' ' + String(q.Jenis_Mondai || '')).toUpperCase();
+            return (!qLvl || qLvl === lvl) && (qBag.includes('DOKKAI') || qBag.includes('読解') || qBag.includes('内容理解') || qBag.includes('情報検索'));
+          });
+          if (qs.length > 0) dokkaiParts.push({ code, qs });
+        });
+
+        container.innerHTML = `
+          <div class="level-slide p-5 sm:p-7 rounded-2xl surface-card space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-bold" style="background: var(--accent-soft); color: var(--accent);">Latihan Membaca • ${lvl}</span>
+              <button type="button" id="btn-show-all-sec" class="text-xs font-semibold underline text-muted-theme">Lihat Semua Bagian ${lvl} →</button>
+            </div>
+            <div>
+              <h3 class="text-xl sm:text-2xl font-bold">${item.title}</h3>
+              <p class="text-sm text-muted-theme mt-1">Pilih part Dokkai di bawah ini untuk langsung mengerjakan soal bacaan saja.</p>
+            </div>
+            <div id="dokkai-part-list" class="space-y-2">
+              ${dokkaiParts.length === 0
+                ? `<div class="p-4 rounded-xl surface-soft text-sm text-muted-theme">Belum ada part Dokkai ${lvl} di database CBT Anda.</div>`
+                : dokkaiParts.map((part, idx) => `
+                  <button type="button" data-dk-idx="${idx}" class="w-full text-left p-4 rounded-xl surface-soft flex items-center justify-between hover:opacity-90">
+                    <div>
+                      <div class="font-bold text-sm notranslate">Part ${idx + 1}: ${escHtml(part.code)}</div>
+                      <div class="text-xs text-muted-theme">Khusus soal Dokkai ${lvl}</div>
+                    </div>
+                    <span class="px-3 py-1 rounded-full text-xs font-bold btn-accent">${part.qs.length} Soal →</span>
+                  </button>`).join('')}
+            </div>
+            <div id="dokkai-practice-box"></div>
+          </div>`;
+        document.getElementById('btn-show-all-sec').addEventListener('click', () => switchView('program', lvl, 'ALL'));
+        container.querySelectorAll('[data-dk-idx]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const part = dokkaiParts[Number(btn.dataset.dkIdx)];
+            renderMiniPractice(document.getElementById('dokkai-practice-box'), 'Dokkai ' + lvl + ' (' + part.code + ')', part.qs);
+          });
+        });
+      }
+
+      // E. CHOUKAI (Dropdown part/jenis soal sesuai level)
+      function renderChoukaiSection(container, lvl, item) {
+        const allPkts = (examData && examData.questionsByPacket) ? examData.questionsByPacket : {};
+        const choukaiQs = [];
+        Object.keys(allPkts).forEach(code => {
+          (allPkts[code] || []).forEach(q => {
+            const qLvl = String(q.Level || '').toUpperCase();
+            const qBag = (String(q.Bagian || '') + ' ' + String(q.Jenis_Mondai || '')).toUpperCase();
+            if ((!qLvl || qLvl === lvl) && (qBag.includes('CHOUKAI') || qBag.includes('聴解') || qBag.includes('理解') || qBag.includes('応答') || qBag.includes('発話'))) {
+              choukaiQs.push(q);
+            }
+          });
+        });
+
+        const defaultTypes = {
+          N5: ['問題 1: 課題理解', '問題 2: ポイント理解', '問題 3: 発話表現', '問題 4: 即時応答'],
+          N4: ['問題 1: 課題理解', '問題 2: ポイント理解', '問題 3: 発話表現', '問題 4: 即時応答'],
+          N3: ['問題 1: 課題理解', '問題 2: ポイント理解', '問題 3: 概要理解', '問題 4: 発話表現', '問題 5: 即時応答'],
+          N2: ['問題 1: 課題理解', '問題 2: ポイント理解', '問題 3: 概要理解', '問題 4: 即時応答', '問題 5: 統合理解'],
+          N1: ['問題 1: 課題理解', '問題 2: ポイント理解', '問題 3: 概要理解', '問題 4: 即時応答', '問題 5: 統合理解']
+        };
+        const foundTypes = Array.from(new Set(choukaiQs.map(q => String(q.Jenis_Mondai || '').trim()).filter(Boolean)));
+        const types = foundTypes.length > 0 ? foundTypes : (defaultTypes[lvl] || defaultTypes.N5);
+
+        container.innerHTML = `
+          <div class="level-slide p-5 sm:p-7 rounded-2xl surface-card space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-bold" style="background: var(--accent-soft); color: var(--accent);">Latihan Mendengarkan • ${lvl}</span>
+              <button type="button" id="btn-show-all-sec" class="text-xs font-semibold underline text-muted-theme">Lihat Semua Bagian ${lvl} →</button>
+            </div>
+            <div>
+              <h3 class="text-xl sm:text-2xl font-bold">${item.title}</h3>
+              <p class="text-sm text-muted-theme mt-1">Pilih jenis soal / part Choukai ${lvl} dari dropdown di bawah ini.</p>
+            </div>
+            <div>
+              <label for="choukai-part-select" class="block text-xs font-semibold text-muted-theme mb-1.5">Pilih Part / Jenis Soal (${lvl})</label>
+              <select id="choukai-part-select" class="w-full px-3.5 py-2.5 rounded-xl surface-soft text-sm font-semibold focus:outline-none">
+                <option value="ALL">Semua Jenis Soal Choukai ${lvl} (${choukaiQs.length} soal)</option>
+                ${types.map(t => `<option value="${escHtml(t)}">${escHtml(t)}</option>`).join('')}
+              </select>
+            </div>
+            <div id="choukai-practice-box"></div>
+          </div>`;
+
+        document.getElementById('btn-show-all-sec').addEventListener('click', () => switchView('program', lvl, 'ALL'));
+        const sel = document.getElementById('choukai-part-select');
+        const box = document.getElementById('choukai-practice-box');
+        function loadChoukaiPart() {
+          const val = sel.value;
+          const filtered = val === 'ALL' ? choukaiQs : choukaiQs.filter(q => String(q.Jenis_Mondai || '').trim() === val || val.includes(String(q.Jenis_Mondai || '').trim()));
+          renderMiniPractice(box, 'Choukai ' + lvl + (val === 'ALL' ? '' : ' — ' + val), filtered);
+        }
+        sel.addEventListener('change', loadChoukaiPart);
+        loadChoukaiPart();
+      }
+
+      // Program View Router
+      function renderProgram(lvl, sec) {
+        const grid = document.getElementById('program-cards');
+        const allItems = programData[lvl] || [];
+        const filterKey = (sec && sec !== 'ALL') ? sec.toUpperCase() : null;
+        const items = filterKey ? allItems.filter(it => it.title.toUpperCase().includes(filterKey)) : allItems;
+
+        if (filterKey && items.length === 1) {
+          const item = items[0];
+          grid.className = 'grid grid-cols-1 gap-4';
+          if (filterKey.includes('KANJI')) {
+            renderKanjiSection(grid, lvl, item);
+          } else if (filterKey.includes('MOJI')) {
+            renderMojiGoiSection(grid, lvl, item);
+          } else if (filterKey.includes('BUNPOU')) {
+            renderBunpouSection(grid, lvl, item);
+          } else if (filterKey.includes('DOKKAI')) {
+            renderDokkaiSection(grid, lvl, item);
+          } else if (filterKey.includes('CHOUKAI')) {
+            renderChoukaiSection(grid, lvl, item);
+          }
+        } else {
+          grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4';
+          grid.innerHTML = items.map(item => {
+            const secName = item.title.replace(' ' + lvl, '').trim();
+            return `
+              <div class="level-slide p-5 rounded-2xl surface-card flex flex-col justify-between">
+                <div>
+                  <div class="text-xs font-bold tracking-wider mb-1" style="color: var(--accent);">${lvl}</div>
+                  <h3 class="text-lg font-bold">${item.title}</h3>
+                  <p class="text-sm text-muted-theme mt-2">${item.desc}</p>
+                </div>
+                <div class="mt-4">
+                  <button type="button" data-open-sec="${escHtml(secName)}" class="px-4 py-2 rounded-xl btn-accent text-xs font-semibold">Buka ${escHtml(secName)} →</button>
+                </div>
+              </div>`;
+          }).join('');
+          grid.querySelectorAll('[data-open-sec]').forEach(b => b.addEventListener('click', () => {
+            switchView('program', lvl, b.dataset.openSec);
+          }));
+        }
+      }
+
+      document.querySelectorAll('.lvl-tab').forEach(tab => tab.addEventListener('click', () => switchView('program', tab.dataset.lvl, 'ALL')));
+      renderProgram('N5', 'ALL');
+
+      // Flashcard
+      const fcCard = document.getElementById('fc-card');
+      function getFilteredCards() {
+        const q = (document.getElementById('fc-search').value || '').trim().toLowerCase();
+        const list = flashcardBank[currentFcLvl] || [];
+        if (!q) return list;
+        return list.filter(c => (c.kanji + c.yomikata + c.arti + c.romaji).toLowerCase().includes(q));
+      }
+
+      function renderFlashcard() {
+        const list = getFilteredCards();
+        document.getElementById('kanji-detail-box').classList.add('hidden');
+        fcCard.classList.remove('flipped');
+        if (list.length === 0) {
+          document.getElementById('fc-kanji').textContent = '—';
+          document.getElementById('fc-counter').textContent = '0 / 0';
+          return;
+        }
+        const idx = ((currentFcIdx % list.length) + list.length) % list.length;
+        const card = list[idx];
+        document.getElementById('fc-badge-front').textContent = 'JLPT ' + currentFcLvl;
+        document.getElementById('fc-badge-back').textContent = currentFcLvl + (card.kategori ? ' • ' + card.kategori : '');
+        document.getElementById('fc-kanji').textContent = card.kanji || card.yomikata;
+        document.getElementById('fc-yomi').textContent = card.yomikata || '-';
+        document.getElementById('fc-arti').textContent = '— ' + (card.arti || '-');
+        document.getElementById('fc-nuansa').textContent = 'Romaji: ' + (card.romaji || '-');
+        document.getElementById('fc-counter').textContent = (idx + 1) + ' / ' + list.length;
+        const kw = encodeURIComponent(card.kanji || card.yomikata);
+        document.getElementById('lnk-jisho').href = 'https://jisho.org/search/' + kw;
+        document.getElementById('lnk-mojidic').href = 'https://mojidic.com/';
+        document.getElementById('lnk-deepl').href = 'https://www.deepl.com/ja/translator#ja/id/' + kw;
+      }
+
+      fcCard.addEventListener('click', (e) => {
+        if (e.target.closest('a, button')) return;
+        fcCard.classList.toggle('flipped');
+      });
+      document.querySelectorAll('.fc-lvl').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.fc-lvl').forEach(b => { b.className = 'fc-lvl px-3.5 py-1.5 rounded-full text-xs font-bold surface-card'; });
+          btn.className = 'fc-lvl px-3.5 py-1.5 rounded-full text-xs font-bold btn-accent';
+          currentFcLvl = btn.dataset.fc;
+          currentFcIdx = 0;
+          renderFlashcard();
+        });
+      });
+      document.getElementById('fc-search').addEventListener('input', () => { currentFcIdx = 0; renderFlashcard(); });
+      document.getElementById('fc-known').addEventListener('click', () => { currentFcIdx++; renderFlashcard(); });
+      document.getElementById('fc-repeat').addEventListener('click', () => { currentFcIdx--; renderFlashcard(); });
+
+      document.getElementById('btn-kanji-detail').addEventListener('click', async () => {
+        const box = document.getElementById('kanji-detail-box');
+        const word = document.getElementById('fc-kanji').textContent;
+        box.classList.remove('hidden');
+        box.textContent = 'Mengambil On\'yomi & Kun\'yomi untuk ' + word + '...';
+        try {
+          const res = await fetch(API_URL + '?action=lookupKanji&q=' + encodeURIComponent(word));
+          const json = await res.json();
+          if (json.ok && json.chars && json.chars.length > 0) {
+            box.innerHTML = json.chars.map(ch => `
+              <div class="py-2 border-b last:border-none" style="border-color: var(--border-card);">
+                <div class="font-bold text-base"><span class="font-jp text-xl mr-2">${escHtml(ch.kanji)}</span> (${escHtml(ch.jlpt)}, ${escHtml(ch.stroke_count)} goresan)</div>
+                <div class="text-xs text-muted-theme mt-1"><strong>On'yomi:</strong> ${escHtml((ch.on_readings || []).join('、') || '-')}</div>
+                <div class="text-xs text-muted-theme"><strong>Kun'yomi:</strong> ${escHtml((ch.kun_readings || []).join('、') || '-')}</div>
+                <div class="text-xs mt-1"><strong>Arti:</strong> ${escHtml(ch.meanings_id || ch.meanings_en)}</div>
+              </div>`).join('');
+          } else {
+            box.textContent = 'Detail kanji tidak ditemukan atau belum tersedia.';
+          }
+        } catch (err) {
+          box.textContent = 'Gagal memuat detail kanji dari server.';
+        }
+      });
+      renderFlashcard();
+
+      // CBT Integration
+      function renderPackets() {
+        const listEl = document.getElementById('cbt-packet-list');
+        if (!examData || !examData.packets || examData.packets.length === 0) {
+          listEl.innerHTML = '<div class="p-4 rounded-xl surface-soft text-sm text-muted-theme">Belum ada paket ujian berstatus ACC di Sheet.</div>';
+          return;
+        }
+        const filtered = currentFilter === 'ALL' ? examData.packets : examData.packets.filter(p => p.level === currentFilter);
+        if (filtered.length === 0) {
+          listEl.innerHTML = '<div class="p-4 rounded-xl surface-soft text-sm text-muted-theme">Belum ada paket untuk level ' + escHtml(currentFilter) + '.</div>';
+          selectedPacket = null;
+          return;
+        }
+        if (!selectedPacket || !filtered.some(p => p.code === selectedPacket)) selectedPacket = filtered[0].code;
+        const playable = filtered.filter(p => !p.isComingSoon);
+        if (!selectedPacket || !playable.some(p => p.code === selectedPacket)) {
+          selectedPacket = playable[0] ? playable[0].code : null;
+        }
+        listEl.innerHTML = filtered.map(p => {
+          if (p.isComingSoon) {
+            return `
+              <div class="w-full text-left p-4 rounded-xl surface-soft flex items-center justify-between border border-dashed opacity-85" style="border-color: var(--border-card);">
+                <div>
+                  <div class="font-bold text-sm notranslate">${escHtml(p.code)}</div>
+                  <div class="text-xs text-muted-theme">Level ${escHtml(p.level)}</div>
+                </div>
+                <span class="px-3 py-1 rounded-full text-[10px] font-extrabold uppercase coming-soon-badge">COMING SOON</span>
+              </div>`;
+          }
+          return `
+            <button type="button" data-pkt="${escHtml(p.code)}" class="w-full text-left p-4 rounded-xl surface-soft flex items-center justify-between border-2 ${p.code === selectedPacket ? 'border-red-500' : 'border-transparent'}">
+              <div>
+                <div class="font-bold text-sm notranslate">${escHtml(p.code)}</div>
+                <div class="text-xs text-muted-theme">Level ${escHtml(p.level)}</div>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold btn-accent">${p.count} Soal</span>
+            </button>`;
+        }).join('');
+        listEl.querySelectorAll('[data-pkt]').forEach(b => b.addEventListener('click', () => { selectedPacket = b.dataset.pkt; renderPackets(); }));
+      }
+
+      document.querySelectorAll('.cbt-filter').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.cbt-filter').forEach(b => { b.className = 'cbt-filter px-3.5 py-1.5 rounded-full text-xs font-bold surface-soft'; });
+          btn.className = 'cbt-filter px-3.5 py-1.5 rounded-full text-xs font-bold btn-accent';
+          currentFilter = btn.dataset.filter;
+          renderPackets();
+        });
+      });
+
+      function renderQuestion() {
+        const q = currentQuestions[currentQIdx];
+        if (!q) return;
+        document.getElementById('run-progress').textContent = 'Soal ' + (currentQIdx + 1) + ' / ' + currentQuestions.length;
+        const area = document.getElementById('run-question-area');
+        const opts = [q.Opsi_1, q.Opsi_2, q.Opsi_3, q.Opsi_4].filter(Boolean);
+        const bacaanHtml = q.Bacaan ? `<div class="wacana-box jp-paper mb-4">${formatJpText(q.Bacaan)}</div>` : '';
+        area.innerHTML = `
+          <div class="text-xs font-bold mb-2" style="color: var(--accent);">${escHtml(q.Bagian || '')} — ${escHtml(q.Jenis_Mondai || '')}</div>
+          ${bacaanHtml}
+          <div class="jp-paper text-base sm:text-lg leading-relaxed mb-4">
+            <span class="jlpt-qno">問${currentQIdx + 1}</span>
+            <span>${formatJpText(q.Pertanyaan || '')}</span>
+          </div>
+          <div class="space-y-2">
+            ${opts.map((opt, idx) => {
+              const val = String(idx + 1);
+              const picked = userAnswers[currentQIdx] === val;
+              return `<button type="button" data-pick="${val}" class="w-full text-left p-3.5 rounded-xl border text-sm jp-paper ${picked ? 'btn-accent border-transparent' : 'surface-soft'}">${val}. ${formatJpText(opt)}</button>`;
+            }).join('')}
+          </div>`;
+        area.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => {
+          userAnswers[currentQIdx] = b.dataset.pick;
+          renderQuestion();
+        }));
+      }
+
+      document.getElementById('btn-start-cbt').addEventListener('click', () => {
+        const nama = (document.getElementById('cbt-nama').value || '').trim();
+        const email = (document.getElementById('cbt-email').value || '').trim();
+        if (!nama || !email || !selectedPacket) return;
+        saveEmailLocal(email);
+        currentQuestions = (examData && examData.questionsByPacket && examData.questionsByPacket[selectedPacket]) || [];
+        if (currentQuestions.length === 0) return;
+        currentQIdx = 0;
+        userAnswers = {};
+        document.getElementById('cbt-lobby').classList.add('hidden');
+        document.getElementById('cbt-result').classList.add('hidden');
+        document.getElementById('cbt-runner').classList.remove('hidden');
+        document.getElementById('run-title').textContent = selectedPacket;
+        let secLeft = 3600;
+        clearInterval(timerId);
+        timerId = setInterval(() => {
+          secLeft = Math.max(0, secLeft - 1);
+          const m = String(Math.floor(secLeft / 60)).padStart(2, '0');
+          const s = String(secLeft % 60).padStart(2, '0');
+          document.getElementById('run-timer').textContent = m + ':' + s;
+        }, 1000);
+        renderQuestion();
+      });
+
+      document.getElementById('btn-q-prev').addEventListener('click', () => { if (currentQIdx > 0) { currentQIdx--; renderQuestion(); } });
+      document.getElementById('btn-q-next').addEventListener('click', () => { if (currentQIdx < currentQuestions.length - 1) { currentQIdx++; renderQuestion(); } });
+
+      document.getElementById('btn-submit-cbt').addEventListener('click', async () => {
+        clearInterval(timerId);
+        let correct = 0;
+        currentQuestions.forEach((q, idx) => { if (String(userAnswers[idx] || '') === String(q.Kunci || '').trim()) correct++; });
+        const total = currentQuestions.length;
+        const skor = Math.round((correct / Math.max(1, total)) * 180);
+        const pktObj = (examData.packets || []).find(p => p.code === selectedPacket) || { level: 'N1' };
+        const nama = document.getElementById('cbt-nama').value.trim();
+        const email = document.getElementById('cbt-email').value.trim();
+
+        saveAttemptLocal({ date: new Date().toLocaleString('id-ID'), email, paket: selectedPacket, level: pktObj.level, benar: correct, total, skor });
+
+        try {
+          await fetch(API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ nama, email, paket: selectedPacket, level: pktObj.level, skorTotal: skor, benar: correct, totalSoal: total, status: skor >= 100 ? 'PASS' : 'NOT PASS' })
+          });
+        } catch (e) {}
+
+        document.getElementById('cbt-runner').classList.add('hidden');
+        const resEl = document.getElementById('cbt-result');
+        resEl.classList.remove('hidden');
+        resEl.innerHTML = `
+          <div class="p-6 rounded-2xl surface-card text-center">
+            <h3 class="text-xl font-bold">Hasil Tryout: <span class="notranslate">${escHtml(selectedPacket)}</span> — <span class="notranslate">${escHtml(nama)}</span></h3>
+            <div class="text-4xl font-extrabold my-3" style="color: var(--accent);">${skor} / 180</div>
+            <p class="text-sm text-muted-theme">Benar ${correct} dari ${total} soal</p>
+            <button id="btn-back-lobby" type="button" class="mt-4 px-5 py-2.5 rounded-xl btn-accent text-xs font-bold">Kembali ke Daftar Paket</button>
+          </div>
+          ${currentQuestions.map((q, idx) => {
+            const ans = userAnswers[idx] || '-';
+            const ok = String(ans) === String(q.Kunci || '').trim();
+            return `
+              <div class="p-5 rounded-2xl surface-card">
+                <div class="font-bold text-sm mb-2">${ok ? '✅' : '❌'} 問${idx + 1} (${escHtml(q.Jenis_Mondai || '')}) — Jawaban Anda: ${escHtml(ans)} | Kunci: ${escHtml(q.Kunci || '-')}</div>
+                <div class="jp-paper text-sm mb-2">${formatJpText(q.Pertanyaan || '')}</div>
+                <div class="exp-box">${formatPenjelasanHtml(q.Penjelasan || q.Pembahasan || '')}</div>
+              </div>`;
+          }).join('')}`;
+        document.getElementById('btn-back-lobby').addEventListener('click', () => {
+          resEl.classList.add('hidden');
+          document.getElementById('cbt-lobby').classList.remove('hidden');
+        });
+      });
+
+      // LocalStorage History & Auto-Suggest Email
+      function saveEmailLocal(email) {
+        try {
+          const list = JSON.parse(localStorage.getItem('isnc_emails') || '[]');
+          localStorage.setItem('isnc_emails', JSON.stringify([email, ...list.filter(x => x !== email)].slice(0, 6)));
+          loadSavedEmails();
+        } catch (e) {}
+      }
+      function loadSavedEmails() {
+        try {
+          const list = JSON.parse(localStorage.getItem('isnc_emails') || '[]');
+          document.getElementById('saved-emails').innerHTML = list.map(em => '<option value="' + escHtml(em) + '"></option>').join('');
+          if (list.length > 0) {
+            if (!document.getElementById('email-input').value) document.getElementById('email-input').value = list[0];
+            if (!document.getElementById('cbt-email').value) document.getElementById('cbt-email').value = list[0];
+            renderStatsHistory(list[0]);
+          }
+          if (activeProgSec && activeProgSec !== 'ALL') renderProgram(activeProgLvl, activeProgSec);
+        } catch (e) {}
+      }
+      function saveAttemptLocal(item) {
+        try {
+          const hist = JSON.parse(localStorage.getItem('isnc_history') || '[]');
+          hist.unshift(item);
+          localStorage.setItem('isnc_history', JSON.stringify(hist.slice(0, 50)));
+          renderStatsHistory(item.email);
+        } catch (e) {}
+      }
+      function renderStatsHistory(email) {
+        const box = document.getElementById('stats-history');
+        try {
+          const hist = JSON.parse(localStorage.getItem('isnc_history') || '[]');
+          const rows = email ? hist.filter(h => h.email.toLowerCase() === email.toLowerCase()) : hist;
+          if (rows.length === 0) {
+            box.innerHTML = '<div class="p-4 rounded-xl surface-soft text-xs text-muted-theme">Belum ada riwayat tryout tersimpan di perangkat ini untuk email tersebut.</div>';
+            return;
+          }
+          box.innerHTML = rows.map(r => `
+            <div class="p-3.5 rounded-xl surface-soft flex items-center justify-between text-xs sm:text-sm">
+              <div><strong class="notranslate">${escHtml(r.paket)}</strong> (${escHtml(r.level)})<div class="text-xs text-muted-theme">${escHtml(r.date)}</div></div>
+              <div class="text-right"><strong>${r.skor}/180</strong><div class="text-xs text-muted-theme">${r.benar}/${r.total} benar</div></div>
+            </div>`).join('');
+        } catch (e) {}
+      }
+
+      document.getElementById('email-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const em = document.getElementById('email-input').value.trim();
+        if (!em) return;
+        saveEmailLocal(em);
+        renderStatsHistory(em);
+      });
+      document.getElementById('btn-print-pdf').addEventListener('click', () => window.print());
+
+      // Drive Articles Explorer (Centered Header Cards -> Click to Drill Down)
+      let drivePathStack = [];
+
+      function renderDriveExplorer() {
+        const box = document.getElementById('drive-tree-box');
+        const bc = document.getElementById('drive-breadcrumb');
+        const viewer = document.getElementById('doc-viewer-box');
+        if (!box || !driveTree) return;
+
+        if (drivePathStack.length === 0) {
+          drivePathStack = [driveTree];
+        }
+        const current = drivePathStack[drivePathStack.length - 1];
+
+        if (bc) {
+          bc.innerHTML = drivePathStack.map((n, idx) => `
+            <button type="button" data-bc-idx="${idx}" class="px-3 py-1 rounded-full font-semibold ${idx === drivePathStack.length - 1 ? 'btn-accent' : 'surface-soft'}">
+              ${idx === 0 ? '🏠 Utama' : escHtml(n.name)}
+            </button>`).join('<span class="text-muted-theme">/</span>');
+          bc.querySelectorAll('[data-bc-idx]').forEach(b => b.addEventListener('click', () => {
+            drivePathStack = drivePathStack.slice(0, Number(b.dataset.bcIdx) + 1);
+            if (viewer) viewer.classList.add('hidden');
+            renderDriveExplorer();
+          }));
+        }
+
+        const folders = current.folders || [];
+        const docs = current.docs || [];
+        const pdfs = current.pdfs || [];
+        let cardsHtml = '';
+
+        folders.forEach((f, idx) => {
+          const count = (f.folders ? f.folders.length : 0) + (f.docs ? f.docs.length : 0) + (f.pdfs ? f.pdfs.length : 0);
+          cardsHtml += `
+            <button type="button" data-sub-idx="${idx}" class="w-full sm:w-52 p-4 rounded-2xl surface-soft border text-center hover:opacity-90 transition flex flex-col items-center justify-center gap-1.5" style="border-color: var(--border-card);">
+              <span class="text-2xl">📁</span>
+              <span class="font-bold text-sm">${escHtml(f.name)}</span>
+              <span class="text-[11px] text-muted-theme">${count} item • Klik buka →</span>
+            </button>`;
+        });
+
+        docs.forEach(d => {
+          cardsHtml += `
+            <button type="button" data-doc-id="${escHtml(d.id)}" class="w-full sm:w-52 p-4 rounded-2xl surface-soft border text-center hover:opacity-90 transition flex flex-col items-center justify-center gap-1.5" style="border-color: var(--border-card);">
+              <span class="text-2xl">📄</span>
+              <span class="font-bold text-sm">${escHtml(d.title)}</span>
+              <span class="text-[11px]" style="color: var(--accent);">Baca Artikel →</span>
+            </button>`;
+        });
+
+        pdfs.forEach(pdf => {
+          cardsHtml += `
+            <a href="${escHtml(pdf.downloadUrl || pdf.viewUrl)}" target="_blank" rel="noopener" class="w-full sm:w-52 p-4 rounded-2xl surface-soft border text-center hover:opacity-90 transition flex flex-col items-center justify-center gap-1.5" style="border-color: var(--border-card);">
+              <span class="text-2xl">📕</span>
+              <span class="font-bold text-sm">${escHtml(pdf.title)}</span>
+              <span class="text-[11px]" style="color: var(--accent);">Download PDF ↗</span>
+            </a>`;
+        });
+
+        box.innerHTML = cardsHtml || '<div class="text-sm text-muted-theme py-4">Belum ada sub-folder atau dokumen di bagian ini.</div>';
+
+        box.querySelectorAll('[data-sub-idx]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const nextFolder = folders[Number(btn.dataset.subIdx)];
+            if (nextFolder) {
+              drivePathStack.push(nextFolder);
+              if (viewer) viewer.classList.add('hidden');
+              renderDriveExplorer();
+            }
+          });
+        });
+
+        box.querySelectorAll('[data-doc-id]').forEach(b => b.addEventListener('click', async () => {
+          if (!viewer) return;
+          viewer.classList.remove('hidden');
+          viewer.textContent = 'Memuat isi dokumen...';
+          const dRes = await fetch(API_URL + '?action=getDocHtml&docId=' + encodeURIComponent(b.dataset.docId)).then(r => r.json()).catch(() => null);
+          if (dRes && dRes.ok) {
+            viewer.innerHTML = '<h3 class="text-lg font-bold">' + escHtml(dRes.title) + '</h3>' + (dRes.blocks || []).map(bl => {
+              if (bl.kind === 'h') return '<h4 class="font-bold text-base mt-3">' + escHtml(bl.text) + '</h4>';
+              if (bl.kind === 'li') return '<div class="pl-3">• ' + escHtml(bl.text) + '</div>';
+              if (bl.kind === 'table') return '<div class="overflow-x-auto"><table class="w-full text-xs border">' + bl.rows.map(rw => '<tr>' + rw.map(c => '<td class="border p-1.5">' + escHtml(c) + '</td>').join('') + '</tr>').join('') + '</table></div>';
+              return '<p class="text-sm leading-relaxed">' + escHtml(bl.text) + '</p>';
+            }).join('');
+            viewer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          } else {
+            viewer.textContent = 'Gagal memuat dokumen.';
+          }
+        }));
+      }
+
+      async function loadInitialData() {
+        loadSavedEmails();
+        try {
+          const [resExam, resFc, resTree, resBunpou, resLinks] = await Promise.all([
+            fetch(API_URL + '?action=getExamData').then(r => r.json()).catch(() => null),
+            fetch(API_URL + '?action=getKanjiFlashcards').then(r => r.json()).catch(() => null),
+            fetch(API_URL + '?action=getDriveTree').then(r => r.json()).catch(() => null),
+            fetch(API_URL + '?action=getBunpouMaterials').then(r => r.json()).catch(() => null),
+            fetch(API_URL + '?action=getSiteLinks').then(r => r.json()).catch(() => null)
+          ]);
+          if (resExam && resExam.ok) {
+            examData = resExam;
+            renderPackets();
+            if (resExam.logoUrl) {
+              const img = document.getElementById('brand-logo-img');
+              const fb = document.getElementById('brand-logo-fallback');
+              if (img) {
+                img.src = resExam.logoUrl;
+                img.onload = () => { img.classList.remove('hidden'); if (fb) fb.classList.add('hidden'); };
+              }
+            }
+          }
+          if (resFc && resFc.ok && resFc.flashcards) { flashcardBank = resFc.flashcards; renderFlashcard(); }
+          if (resLinks && resLinks.ok) {
+            const bar = document.getElementById('home-sosmed-bar');
+            if (bar && Array.isArray(resLinks.sosmed)) {
+              function getSosmedSvg(name) {
+                const n = String(name || '').toLowerCase();
+                if (n.includes('instagram') || n === 'ig') return '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>';
+                if (n.includes('tiktok')) return '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1 0-5.78c.3 0 .59.05.86.13V9a6.3 6.3 0 0 0-.86-.06A6.34 6.34 0 1 0 15.83 15V8.42a8.26 8.26 0 0 0 4.76 1.5V6.47a4.8 4.8 0 0 1-1 .22z"/></svg>';
+                if (n.includes('youtube') || n === 'yt') return '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.85-.49-5.7a3 3 0 0 0-2.11-2.12C18.54 3.7 12 3.7 12 3.7s-6.54 0-8.4.48A3 3 0 0 0 1.49 6.3C1 8.15 1 12 1 12s0 3.85.49 5.7a3 3 0 0 0 2.11 2.12c1.86.48 8.4.48 8.4.48s6.54 0 8.4-.48a3 3 0 0 0 2.11-2.12C23 15.85 23 12 23 12zm-13.5 3.5v-7l6 3.5-6 3.5z"/></svg>';
+                if (n.includes('telegram') || n.includes('tele')) return '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 3.6 2.8 11c-1.3.5-1.3 1.3-.2 1.6l4.9 1.5 11.3-7.1c.5-.3 1-.1.6.2L10.3 15.4l-.4 5c.6 0 .8-.3 1.1-.6l2.6-2.5 5.4 4c1 .5 1.7.3 1.9-.9L23.9 5c.3-1.4-.5-2-2-1.4z"/></svg>';
+                if (n.includes('discord')) return '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.7 1.4a18.2 18.2 0 0 0-5.4 0L8.6 3a19.8 19.8 0 0 0-4.9 1.4C.6 9.1-.2 13.7.2 18.2a20 20 0 0 0 6 3l1.3-2.1a13 13 0 0 1-2-.9l.5-.4a14.2 14.2 0 0 0 12 0l.5.4a13 13 0 0 1-2 .9l1.3 2.1a20 20 0 0 0 6-3c.5-5.2-.8-9.7-3.5-13.8zM8.5 15.3c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3zm7 0c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3z"/></svg>';
+                if (n.includes('facebook') || n === 'fb') return '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0 0 22 12z"/></svg>';
+                return '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/></svg>';
+              }
+              const sosmedFiltered = resLinks.sosmed.filter(s => {
+                const p = String(s.platform || '').toLowerCase();
+                const u = String(s.url || '').toLowerCase();
+                return !p.includes('website') && !u.includes('ichiisenshinnihongoclass.github.io');
+              });
+              bar.innerHTML = sosmedFiltered.map(s => `<a href="${escHtml(s.url)}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 rounded-full surface-card text-xs font-semibold hover:opacity-90 transition">${getSosmedSvg(s.platform || s.label)}<span>${escHtml(s.label || s.platform)}</span></a>`).join('');
+            }
+          }
+          if (resBunpou && resBunpou.ok && Array.isArray(resBunpou.items)) { bunpouSheetItems = resBunpou.items; }
+          if (resTree && resTree.ok && resTree.tree) {
+            driveTree = resTree.tree;
+            drivePathStack = [driveTree];
+            renderDriveExplorer();
+          }
+          if (activeProgSec && activeProgSec !== 'ALL') renderProgram(activeProgLvl, activeProgSec);
+        } catch (e) {}
+      }
+
+
+
+      const shell = document.getElementById('device-shell');
+      document.querySelectorAll('.dev-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.dev-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          shell.className = '';
+          if (btn.dataset.device !== 'full') shell.classList.add('sim-' + btn.dataset.device);
+        });
+      });
+
+      loadInitialData();
+    })();
+  </script>
+
+  <script>
+    function googleTranslateElementInit() {
+      if (window.google && google.translate) {
+        new google.translate.TranslateElement({
+          pageLanguage: 'id',
+          includedLanguages: 'id,en,ja,vi,ko,th,ms',
+          autoDisplay: false
+        }, 'google_translate_element');
+      }
+    }
+    (function() {
+      const sel = document.getElementById('lang-switcher');
+      if (!sel) return;
+      sel.addEventListener('change', () => {
+        const lang = sel.value;
+        const gtCombo = document.querySelector('.goog-te-combo');
+        if (gtCombo) {
+          gtCombo.value = lang;
+          gtCombo.dispatchEvent(new Event('change'));
+        } else {
+          document.cookie = 'googtrans=/id/' + lang + '; path=/';
+          location.reload();
+        }
+      });
+    })();
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>
